@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="tr" class="light">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3 Ayda Rumence Öğren — İçerik Stüdyosu</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -21,49 +19,80 @@
           }
         }
       }
-    }
+    };
   </script>
   <style>
-    /* Özel kaydırma çubukları ve dokunmatik iyileştirmeler */
+    /* Özel kaydırma çubuğu ve mobil telefon çerçevesi dokunuşları */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.7); }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Mobil cihaz simülatörü çerçevesi */
     .phone-frame {
-      box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 10px #1e293b, 0 0 0 12px #334155;
+      box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.35), 0 0 0 10px #1e293b, 0 0 0 12px #475569;
     }
     .dark .phone-frame {
       box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.65), 0 0 0 10px #0f172a, 0 0 0 12px #334155;
+    }
+
+    /* A4 PDF / Yazdırma Stilleri (Sıfır Bağımlılıklı Yerel PDF Motoru) */
+    #printDocumentArea {
+      display: none;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 15mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      body > *:not(#printDocumentArea) {
+        display: none !important;
+      }
+      #printDocumentArea {
+        display: block !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-family: 'Inter', sans-serif !important;
+      }
+      .print-avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .print-section-title {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200">
 
-  <!-- Üst Uygulama Çubuğu (Sticky Header) -->
-  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <!-- Sol: Logo & Gün Seçici -->
-      <div class="flex items-center gap-2 sm:gap-4 min-w-0">
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 via-amber-500 to-red-600 flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
+  <!-- ÜST GEZİNTİ ÇUBUĞU (HEADER) -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Sol: Logo ve Gün Seçici -->
+      <div class="flex items-center gap-2.5 sm:gap-4">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
             RO
           </div>
-          <div class="hidden md:block">
-            <h1 class="text-sm font-bold leading-tight tracking-tight">3 Ayda Rumence Öğren</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">İçerik Üretim Stüdyosu</p>
+          <div class="hidden sm:block">
+            <h1 class="text-sm font-extrabold tracking-tight leading-tight">3 Ayda Rumence Öğren</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Lokal İçerik Üretim Stüdyosu</p>
           </div>
         </div>
 
         <!-- Gün Seçici -->
-        <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200/70 dark:border-slate-700">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200/80 dark:border-slate-700">
           <button onclick="changeDay(-1)" title="Önceki Gün" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
           </button>
-          <div class="flex items-center px-2 gap-1">
+          <div class="flex items-center gap-1 px-2">
             <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Gün</span>
             <input id="dayInput" type="number" min="1" max="365" value="1" onchange="setDay(this.value)"
               class="w-12 text-center font-bold text-sm bg-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-md" />
@@ -73,51 +102,50 @@
           </button>
         </div>
 
-        <!-- Otomatik Kayıt Göstergesi -->
-        <span id="saveStatus" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-full border border-emerald-200/60 dark:border-emerald-800/60">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          Kaydedildi
+        <span id="saveIndicator" class="hidden md:inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Otomatik Kaydedildi
         </span>
       </div>
 
       <!-- Sağ: Aksiyon Butonları -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Doğrulayıcı (Linter) Butonu -->
-        <button onclick="openLinterModal()" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
-          <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span class="hidden sm:inline">Kontrol</span>
-          <span id="linterBadge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-500 text-white">0</span>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Mobil Önizleme Aç/Kapa -->
+        <button onclick="toggleMobilePreview()" class="xl:hidden p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-semibold flex items-center gap-1.5" title="Android Önizleme">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <span class="hidden sm:inline">Önizleme</span>
         </button>
 
-        <!-- İçe Aktar (Import) -->
-        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
-          <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+        <!-- Doğrulayıcı (Linter) -->
+        <button onclick="openLinterModal()" id="linterBtn" class="px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-semibold flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Kontrol</span>
+          <span id="linterBadge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-amber-200 dark:bg-amber-800 font-bold">0</span>
+        </button>
+
+        <!-- İçe Aktar -->
+        <label class="cursor-pointer px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
           <span class="hidden md:inline">JSON Yükle</span>
           <input type="file" accept=".json" onchange="handleFileImport(event)" class="hidden" />
         </label>
 
-        <!-- Dışa Aktar (Export) -->
-        <button onclick="openExportModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/20 transition">
+        <!-- Dışa Aktar -->
+        <button onclick="openExportModal()" class="px-3 sm:px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           <span>Dışa Aktar</span>
         </button>
 
-        <!-- Mobil Önizleme Çekmecesi Butonu (Sadece mobil/tablet) -->
-        <button onclick="toggleMobilePreview()" class="xl:hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition" title="Telefon Önizlemesi">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-        </button>
-
         <!-- Tema Değiştirici -->
-        <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Tema Değiştir">
+        <button onclick="toggleTheme()" title="Aydınlık / Karanlık Tema" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
           <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Bölüm Sekmeleri (Responsive yatay kaydırılabilir) -->
-    <div class="bg-slate-50/80 dark:bg-slate-900/50 border-t border-slate-200/70 dark:border-slate-800">
-      <div class="max-w-[1600px] mx-auto px-3 sm:px-6 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2">
+    <!-- BÖLÜM SEKMELERİ (Yatay Kaydırılabilir Mobil Dostu Tab Bar) -->
+    <div class="border-t border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+      <div class="max-w-[1600px] mx-auto px-3 sm:px-5 flex items-center gap-1.5 overflow-x-auto py-2 no-scrollbar">
         <button onclick="switchTab('topic')" id="tab-topic" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
           <span class="w-5 h-5 rounded-md bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs font-bold">1</span>
           Konu Anlatımı
@@ -135,132 +163,135 @@
         <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
           <span class="w-5 h-5 rounded-md bg-rose-100 dark:bg-rose-900/60 text-rose-600 dark:text-rose-300 flex items-center justify-center text-xs font-bold">4</span>
           Test / Alıştırmalar
-          <span id="badge-quiz" class="text-[11px] px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-700">0/15</span>
+          <span id="badge-quiz" class="text-[11px] px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-700">0/9</span>
         </button>
         <div class="h-5 w-px bg-slate-300 dark:bg-slate-700 mx-1 shrink-0"></div>
         <button onclick="switchTab('types')" id="tab-types" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
           <svg class="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
-          Stil & Type Registry (types.json)
+          Stil &amp; Type Registry
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Ana Çalışma Alanı (Sol Editör + Sağ Canlı Android Önizleme) -->
-  <main class="max-w-[1600px] mx-auto px-3 sm:px-6 py-6 flex flex-col xl:flex-row gap-6 items-start">
+  <!-- ANA ÇALIŞMA ALANI (SOL: EDİTÖR | SAĞ: CANLI ANDROID TELEFON SİMÜLATÖRÜ) -->
+  <main class="max-w-[1600px] mx-auto px-3 sm:px-5 py-5 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+    
+    <!-- SOL / ORTA: DİNAMİK EDİTÖR PANELİ -->
+    <section id="editorContainer" class="xl:col-span-8 space-y-5 min-w-0">
+      <!-- İçerik JavaScript ile render edilir -->
+    </section>
 
-    <!-- SOL PANEL: Aktif Bölüm Editörü -->
-    <div class="w-full xl:flex-1 min-w-0 space-y-6" id="editorContainer">
-      <!-- İçerik JavaScript tarafından dinamik olarak basılır -->
-    </div>
-
-    <!-- SAĞ PANEL: Canlı Android Uygulama Simülatörü -->
-    <aside id="previewPanel" class="hidden xl:flex flex-col items-center w-[390px] shrink-0 sticky top-32">
-      <div class="w-full flex items-center justify-between mb-3 px-1">
-        <div class="flex items-center gap-2">
+    <!-- SAĞ: CANLI ANDROID UYGULAMA ÖNİZLEMESİ (Desktop'ta sabit, mobilde çekmece) -->
+    <aside id="previewAside" class="hidden xl:flex xl:col-span-4 flex-col items-center sticky top-28">
+      <div class="w-full max-w-[370px] flex items-center justify-between mb-3 px-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Canlı Android Önizleme</span>
-        </div>
+          Canlı Android Önizleme
+        </span>
         <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-slate-800 p-0.5 rounded-lg text-[11px] font-semibold">
           <button onclick="setPreviewMode('active')" id="prevModeActive" class="px-2 py-1 rounded-md bg-white dark:bg-slate-700 shadow-sm">Aktif Sekme</button>
-          <button onclick="setPreviewMode('review')" id="prevModeReview" class="px-2 py-1 rounded-md text-slate-600 dark:text-slate-400">Hafıza Kartları (15)</button>
+          <button onclick="setPreviewMode('review')" id="prevModeReview" class="px-2 py-1 rounded-md text-slate-600 dark:text-slate-400">Hafıza Kartları (9)</button>
         </div>
       </div>
 
       <!-- Telefon Çerçevesi -->
-      <div class="phone-frame w-[360px] h-[680px] rounded-[2.5rem] bg-white dark:bg-slate-900 overflow-hidden flex flex-col border border-slate-300 dark:border-slate-700">
+      <div class="w-full max-w-[360px] h-[660px] rounded-[2.5rem] bg-white dark:bg-slate-900 phone-frame overflow-hidden flex flex-col border border-slate-300 dark:border-slate-700">
         <!-- Android Durum Çubuğu -->
-        <div class="h-7 bg-slate-100 dark:bg-slate-950 px-6 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+        <div class="px-6 pt-3 pb-2 bg-slate-100 dark:bg-slate-950 flex items-center justify-between text-[11px] font-semibold text-slate-500">
           <span>09:41</span>
-          <div class="w-16 h-3.5 bg-slate-900 dark:bg-slate-800 rounded-full"></div>
-          <span>100%</span>
+          <span class="font-bold text-indigo-600 dark:text-indigo-400" id="phoneDayHeader">Gün 1</span>
+          <span>Wi-Fi • 100%</span>
         </div>
         <!-- Uygulama Üst Barı -->
-        <div class="px-4 py-3 bg-indigo-600 text-white flex items-center justify-between shadow-sm">
+        <div class="px-4 py-2.5 bg-indigo-600 text-white flex items-center justify-between">
           <div>
-            <div class="text-[10px] uppercase tracking-wider opacity-80" id="phoneDayLabel">GÜN 1</div>
-            <div class="text-sm font-bold" id="phoneSectionTitle">Konu Anlatımı</div>
+            <div class="text-[10px] uppercase tracking-wider opacity-80">3 Ayda Rumence Öğren</div>
+            <div class="text-sm font-bold" id="phoneSectionTitle">1. Konu Anlatımı</div>
           </div>
-          <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-full font-medium">TR → RO</span>
+          <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-full font-mono">API 28+</span>
         </div>
-        <!-- Simüle Edilmiş Ekran İçeriği -->
-        <div id="phoneScreenContent" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50 dark:bg-slate-900/95">
-          <!-- Canlı render alanı -->
+        <!-- Ekran İçeriği -->
+        <div id="phoneScreenContent" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm bg-slate-50/60 dark:bg-slate-900">
+          <!-- Canlı önizleme buraya basılır -->
         </div>
       </div>
     </aside>
   </main>
 
-  <!-- MOBİL ÖNİZLEME ÇEKMECESİ (Drawer / Modal) -->
-  <div id="mobilePreviewModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- MOBİL ÖNİZLEME MODALI -->
+  <div id="mobilePreviewModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh]">
       <div class="px-4 py-3 bg-indigo-600 text-white flex items-center justify-between">
         <div>
-          <span class="text-[10px] uppercase tracking-wider opacity-80" id="mobilePhoneDayLabel">GÜN 1</span>
-          <h3 class="text-sm font-bold" id="mobilePhoneSectionTitle">Canlı Önizleme</h3>
+          <div class="text-xs opacity-80">Android Önizleme</div>
+          <div class="font-bold text-sm" id="mobilePhoneSectionTitle">Konu Anlatımı</div>
         </div>
-        <button onclick="toggleMobilePreview()" class="p-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white">
+        <button onclick="toggleMobilePreview()" class="p-1.5 rounded-xl bg-white/20 hover:bg-white/30">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <div id="mobilePhoneScreenContent" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50 dark:bg-slate-950"></div>
+      <div id="mobilePhoneScreenContent" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm"></div>
     </div>
   </div>
 
-  <!-- STİL EZME (OVERRIDE) MODALI -->
-  <div id="overrideModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[90vh]">
+  <!-- ELEMENT BAZLI STİL EZME (OVERRIDE) MODALI -->
+  <div id="styleOverrideModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div>
           <h3 class="font-bold text-base">Element Bazlı Stil Ezme (Override)</h3>
-          <p class="text-xs text-slate-500">Yalnızca işaretlediğiniz özellikler JSON'a yazılır, diğerleri Type varsayılanından gelir.</p>
+          <p class="text-xs text-slate-500">Yalnızca seçili tipin varsayılanından farklı olmasını istediğiniz özellikleri işaretleyin.</p>
         </div>
-        <button onclick="closeOverrideModal()" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+        <button onclick="closeOverrideModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
       </div>
-      <div id="overrideModalBody" class="p-5 overflow-y-auto space-y-3"></div>
-      <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
-        <button onclick="clearOverrides()" class="px-4 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">Tüm Ezmeleri Temizle</button>
-        <button onclick="saveOverrides()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">Uygula</button>
+      <div id="overrideModalBody" class="p-5 max-h-[65vh] overflow-y-auto space-y-3 text-xs"></div>
+      <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+        <button onclick="clearOverrides()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">Tüm Ezmeleri Temizle</button>
+        <button onclick="closeOverrideModal()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">Tamam</button>
       </div>
     </div>
   </div>
 
   <!-- DOĞRULAYICI (LINTER) MODALI -->
   <div id="linterModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[85vh]">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <h3 class="font-bold text-base">Şema & İçerik Doğrulayıcı (Linter)</h3>
-        </div>
-        <button onclick="closeLinterModal()" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+        <h3 class="font-bold text-base flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          İçerik ve Şema Doğrulama Raporu
+        </h3>
+        <button onclick="closeLinterModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
       </div>
-      <div id="linterModalBody" class="p-5 overflow-y-auto space-y-2.5"></div>
-      <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end">
-        <button onclick="closeLinterModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 dark:bg-slate-700 text-white">Kapat</button>
+      <div id="linterModalBody" class="p-5 max-h-[65vh] overflow-y-auto space-y-2.5 text-sm"></div>
+      <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <button onclick="closeLinterModal()" class="px-4 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 text-white text-xs font-semibold">Kapat</button>
       </div>
     </div>
   </div>
 
-  <!-- DIŞA AKTAR (EXPORT) MODALI -->
+  <!-- DIŞA AKTARMA (EXPORT) MODALI -->
   <div id="exportModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[90vh]">
       <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-base">JSON Çıktısı & Paketleme</h3>
-          <p class="text-xs text-slate-500">Android `assets/` klasörüne doğrudan atılmaya hazır mimari şema.</p>
+          <h3 class="font-bold text-base">Dışa Aktar ve Android Paketleme</h3>
+          <p class="text-xs text-slate-500">Dosyaları tek tek indirebilir veya PDF/JSON olarak dışa aktarabilirsiniz.</p>
         </div>
-        <button onclick="closeExportModal()" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+        <button onclick="closeExportModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
       </div>
       <div class="p-5 overflow-y-auto space-y-4">
         <!-- İndirme Seçenekleri -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <button onclick="exportAsPDF()" class="p-3 rounded-2xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-left transition flex items-start gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold text-rose-700 dark:text-rose-300">PDF Olarak Dışa Aktar</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">A4 Ders Dokümanı (Yazdır / PDF Kaydet)</div>
+            </div>
+          </button>
           <button onclick="downloadJSON('full')" class="p-3 rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-left transition">
             <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300">Tam Gün Paketi</div>
             <div class="text-[11px] text-slate-500 mt-0.5 font-mono" id="expFullFileName">day_1.json</div>
@@ -282,225 +313,318 @@
             <div class="text-[11px] text-slate-500 mt-0.5 font-mono" id="expSentFileName">day_1_sentences.json</div>
           </button>
           <button onclick="downloadJSON('quiz')" class="p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-left transition">
-            <div class="text-xs font-bold">Bölüm 4: Test (5x3)</div>
+            <div class="text-xs font-bold">Bölüm 4: Test (3×3 = 9)</div>
             <div class="text-[11px] text-slate-500 mt-0.5 font-mono" id="expQuizFileName">day_1_quiz.json</div>
           </button>
         </div>
 
-        <!-- Önizleme Seçici ve Kopyala -->
-        <div class="flex items-center justify-between pt-2">
+        <!-- JSON Önizleme Seçici -->
+        <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold text-slate-500">JSON Önizleme:</span>
-            <select id="exportPreviewSelect" onchange="updateExportPreview()" class="text-xs font-mono bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5">
+            <span class="text-xs font-semibold">Önizlenen JSON:</span>
+            <select id="exportPreviewSelect" onchange="updateExportPreview()" class="text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 font-mono">
               <option value="full">Tam Gün Paketi (day_X.json)</option>
-              <option value="types">Type Registry (types.json)</option>
-              <option value="topic">Bölüm 1: Konu Anlatımı</option>
-              <option value="vocabulary">Bölüm 2: Kelime Hazinesi</option>
+              <option value="topic">Bölüm 1: Konu</option>
+              <option value="vocabulary">Bölüm 2: Kelimeler</option>
               <option value="sentences">Bölüm 3: Cümleler</option>
-              <option value="quiz">Bölüm 4: Test</option>
+              <option value="quiz">Bölüm 4: Test (3 Slot × 3 Versiyon)</option>
+              <option value="types">Type Registry (types.json)</option>
             </select>
           </div>
-          <button onclick="copyExportJSON()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-white transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+          <button onclick="copyExportJSON()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">
             Panoya Kopyala
           </button>
         </div>
-
         <pre id="exportJsonCode" class="p-4 rounded-2xl bg-slate-950 text-emerald-400 font-mono text-xs overflow-x-auto max-h-72 border border-slate-800"></pre>
       </div>
     </div>
   </div>
+
+  <!-- YAZDIRMA / PDF OLUŞTURMA ALANI (Sadece @media print sırasında görünür) -->
+  <div id="printDocumentArea"></div>
 
   <!-- BİLDİRİM TOAST MESAJI (alert() yerine kullanılır) -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
     /*************************************************************************
-     * 1. SABİTLER VE VARSAYILAN TYPE REGISTRY (15 STİL ÖZELLİĞİ)
+     * 1. MERKEZİ TYPE REGISTRY (15 STİL ÖZELLİĞİ)
      *************************************************************************/
     const DEFAULT_STYLE_PROPS = {
       bold: false,
       italic: false,
       underline: false,
       strikethrough: false,
-      color: "#1e293b",
+      color: "",
       backgroundColor: "",
       fontSize: "normal",      // small | normal | large | xlarge
       align: "left",           // left | center | right
       listType: "none",        // none | bullet | number
-      indentLevel: 0,          // 0 | 1 | 2 | 3
+      indentLevel: 0,          // 0..3
       boxType: "none",         // none | info | warning | example
       letterSpacing: "normal", // normal | wide
       uppercase: false,
       muted: false,
-      spacingAfter: "none"     // none | small | medium | large
+      spacingAfter: "medium"   // none | small | medium | large
     };
 
     const DEFAULT_TYPES = {
-      "normal-metin": { ...DEFAULT_STYLE_PROPS, color: "#1e293b", fontSize: "normal" },
-      "vurgu-kelime": { ...DEFAULT_STYLE_PROPS, bold: true, color: "#4f46e5" },
-      "uyari-kutusu": { ...DEFAULT_STYLE_PROPS, boxType: "warning", color: "#92400e", backgroundColor: "#fef3c7" },
-      "bilgi-kutusu": { ...DEFAULT_STYLE_PROPS, boxType: "info", color: "#1e40af", backgroundColor: "#dbeafe" },
-      "ornek-kutusu": { ...DEFAULT_STYLE_PROPS, boxType: "example", color: "#065f46", backgroundColor: "#d1fae5" },
-      "kelime-tr": { ...DEFAULT_STYLE_PROPS, bold: true, color: "#0f172a", fontSize: "large" },
-      "kelime-ro": { ...DEFAULT_STYLE_PROPS, bold: true, color: "#2563eb", fontSize: "large" },
-      "okunus": { ...DEFAULT_STYLE_PROPS, italic: true, muted: true, letterSpacing: "wide", color: "#64748b", fontSize: "normal" },
-      "cumle-ro-kelime": { ...DEFAULT_STYLE_PROPS, bold: true, color: "#1d4ed8", fontSize: "normal" },
-      "okunus-kelime": { ...DEFAULT_STYLE_PROPS, italic: true, muted: true, letterSpacing: "wide", color: "#64748b", fontSize: "small" },
-      "cumle-tr-kelime": { ...DEFAULT_STYLE_PROPS, color: "#334155", fontSize: "normal" },
-      "soru-metni": { ...DEFAULT_STYLE_PROPS, bold: true, fontSize: "large", color: "#0f172a" },
-      "secenek-metni": { ...DEFAULT_STYLE_PROPS, fontSize: "normal", color: "#1e293b" },
-      "tablo-sutun-basligi": { ...DEFAULT_STYLE_PROPS, bold: true, uppercase: true, fontSize: "small", color: "#475569" }
+      "normal-metin": { ...DEFAULT_STYLE_PROPS },
+      "baslik": { ...DEFAULT_STYLE_PROPS, bold: true, fontSize: "large", spacingAfter: "small" },
+      "kelime-ro": { ...DEFAULT_STYLE_PROPS, bold: true, color: "#1d4ed8", fontSize: "large" },
+      "kelime-tr": { ...DEFAULT_STYLE_PROPS, bold: false, fontSize: "normal" },
+      "okunus": { ...DEFAULT_STYLE_PROPS, italic: true, muted: true, letterSpacing: "wide", fontSize: "small" },
+      "cumle-ro-kelime": { ...DEFAULT_STYLE_PROPS, bold: true, color: "#1e40af" },
+      "cumle-tr-kelime": { ...DEFAULT_STYLE_PROPS },
+      "okunus-kelime": { ...DEFAULT_STYLE_PROPS, italic: true, muted: true, letterSpacing: "wide", fontSize: "small" },
+      "uyari-notu": { ...DEFAULT_STYLE_PROPS, boxType: "warning", backgroundColor: "#fef3c7", color: "#92400e" },
+      "ornek-kutu": { ...DEFAULT_STYLE_PROPS, boxType: "example", backgroundColor: "#eff6ff", color: "#1e3a8a" },
+      "tablo-sutun-basligi": { ...DEFAULT_STYLE_PROPS, bold: true, uppercase: true, fontSize: "small" },
+      "soru-metni": { ...DEFAULT_STYLE_PROPS, bold: true, fontSize: "normal" },
+      "secenek-metni": { ...DEFAULT_STYLE_PROPS, fontSize: "normal" }
     };
 
     /*************************************************************************
      * 2. UYGULAMA DURUMU (STATE) VE VARSAYILAN DERS ŞABLONU
      *************************************************************************/
+    const TARGET_SLOTS = 3;
+    const TARGET_VERSIONS = 3;
+
+    function createEmptyVersion() {
+      return {
+        question: { type: "soru-metni", text: "", correct: "" },
+        options: [
+          { type: "secenek-metni", text: "" },
+          { type: "secenek-metni", text: "" },
+          { type: "secenek-metni", text: "" }
+        ]
+      };
+    }
+
     function createEmptyQuiz(day) {
       const slots = [];
-      for (let i = 1; i <= 5; i++) {
+      for (let i = 1; i <= TARGET_SLOTS; i++) {
         slots.push({
           id: `d${day}-q${i}`,
-          versions: [0, 1, 2].map(() => ({
-            question: { type: "soru-metni", text: "", correct: "" },
-            options: [
-              { type: "secenek-metni", text: "" },
-              { type: "secenek-metni", text: "" },
-              { type: "secenek-metni", text: "" }
-            ]
-          }))
+          versions: [0, 1, 2].map(() => createEmptyVersion())
         });
       }
       return slots;
     }
 
-    function createStarterDay(day) {
-      if (day === 1) {
-        return {
-          day: 1,
-          topic: {
-            paragraphs: [
+    // Geriye dönük uyumluluk: Eski 5 slotlu veya eksik versiyonlu JSON verilerini veri kaybı olmadan normalize eder
+    function normalizeDaySchema(rawObj, fallbackDay) {
+      const dayNum = parseInt(rawObj.day, 10) || fallbackDay || 1;
+      const normalized = {
+        day: dayNum,
+        topic: {
+          paragraphs: Array.isArray(rawObj.topic?.paragraphs) ? rawObj.topic.paragraphs.map(p => ({
+            align: p.align || "left",
+            listType: p.listType || "none",
+            indentLevel: typeof p.indentLevel === "number" ? p.indentLevel : 0,
+            spacingAfter: p.spacingAfter || "medium",
+            spans: Array.isArray(p.spans) && p.spans.length > 0
+              ? p.spans.map(sp => ({
+                  type: sp.type || "normal-metin",
+                  text: sp.text ?? "",
+                  ...(sp.style && Object.keys(sp.style).length > 0 ? { style: sp.style } : {})
+                }))
+              : [{ type: "normal-metin", text: "" }]
+          })) : [],
+          images: Array.isArray(rawObj.topic?.images) ? rawObj.topic.images.map(img => ({
+            path: img.path ?? "",
+            caption: img.caption ?? ""
+          })) : [],
+          tables: Array.isArray(rawObj.topic?.tables) ? rawObj.topic.tables : []
+        },
+        vocabulary: Array.isArray(rawObj.vocabulary) ? rawObj.vocabulary.map((v, idx) => {
+          const fields = Array.isArray(v.fields) ? v.fields : [];
+          return {
+            id: v.id || `d${dayNum}-v${idx + 1}`,
+            fields: [
+              { type: fields[0]?.type || "kelime-tr", text: fields[0]?.text ?? "", ...(fields[0]?.style ? { style: fields[0].style } : {}) },
+              { type: fields[1]?.type || "kelime-ro", text: fields[1]?.text ?? "", ...(fields[1]?.style ? { style: fields[1].style } : {}) },
+              { type: fields[2]?.type || "okunus", text: fields[2]?.text ?? "", ...(fields[2]?.style ? { style: fields[2].style } : {}) }
+            ]
+          };
+        }) : [],
+        sentences: Array.isArray(rawObj.sentences) ? rawObj.sentences.map((s, idx) => {
+          const f0 = s.fields?.[0] || { type: "cumle-ro-hizali", words: [] };
+          const f1 = s.fields?.[1] || { type: "cumle-tr-hizali", words: [] };
+          return {
+            id: s.id || `d${dayNum}-s${idx + 1}`,
+            fields: [
               {
-                align: "left",
-                listType: "none",
-                indentLevel: 0,
-                spacingAfter: "medium",
-                spans: [
-                  { type: "normal-metin", text: "Rumence'de günlük selamlaşmalar oldukça sıcaktır. En yaygın selamlaşma kelimesi " },
-                  { type: "vurgu-kelime", text: "salut" },
-                  { type: "normal-metin", text: " (merhaba) olup hem gelirken hem giderken kullanılabilir." }
-                ]
+                type: f0.type || "cumle-ro-hizali",
+                words: Array.isArray(f0.words) ? f0.words.map(w => ({
+                  text: { type: w.text?.type || "cumle-ro-kelime", text: w.text?.text ?? "" },
+                  sub: { type: w.sub?.type || "okunus-kelime", text: w.sub?.text ?? "" }
+                })) : []
               },
               {
-                align: "left",
-                listType: "none",
-                indentLevel: 0,
-                spacingAfter: "medium",
-                spans: [
-                  { type: "bilgi-kutusu", text: "İpucu: Rumence yazıldığı gibi okunan fonetik bir dildir; ancak 'ă', 'â', 'î', 'ș', 'ț' harflerine dikkat etmelisiniz." }
-                ]
-              }
-            ],
-            images: [],
-            tables: [
-              {
-                headers: [
-                  { type: "tablo-sutun-basligi", text: "Zaman Dilimi" },
-                  { type: "tablo-sutun-basligi", text: "Rumence İfade" }
-                ],
-                rows: [
-                  [
-                    { type: "normal-metin", text: "Sabah" },
-                    { type: "vurgu-kelime", text: "Bună dimineața" }
-                  ],
-                  [
-                    { type: "normal-metin", text: "Akşam" },
-                    { type: "vurgu-kelime", text: "Bună seara" }
-                  ]
-                ]
+                type: f1.type || "cumle-tr-hizali",
+                words: Array.isArray(f1.words) ? f1.words.map(w => ({
+                  text: { type: w.text?.type || "cumle-tr-kelime", text: w.text?.text ?? "" },
+                  sub: { type: w.sub?.type || "okunus-kelime", text: w.sub?.text ?? "" }
+                })) : []
               }
             ]
-          },
-          vocabulary: [
-            {
-              id: "d1-v1",
-              fields: [
-                { type: "kelime-tr", text: "merhaba" },
-                { type: "kelime-ro", text: "salut" },
-                { type: "okunus", text: "sa-lut" }
-              ]
-            },
-            {
-              id: "d1-v2",
-              fields: [
-                { type: "kelime-tr", text: "teşekkür ederim" },
-                { type: "kelime-ro", text: "mulțumesc" },
-                { type: "okunus", text: "mul-tsu-mesk" }
-              ]
-            }
-          ],
-          sentences: [
-            {
-              id: "d1-s1",
-              fields: [
-                {
-                  type: "cumle-ro-hizali",
-                  words: [
-                    { text: { type: "cumle-ro-kelime", text: "Salut," }, sub: { type: "okunus-kelime", text: "sa-lut" } },
-                    { text: { type: "cumle-ro-kelime", text: "mulțumesc!" }, sub: { type: "okunus-kelime", text: "mul-tsu-mesk" } }
-                  ]
+          };
+        }) : [],
+        quiz: []
+      };
+
+      // Quiz normalizasyonu: Eski JSON'daki tüm slotları (örn: 5 slot) korur; eğer 3'ten azsa 3'e tamamlar
+      const rawQuiz = Array.isArray(rawObj.quiz) ? rawObj.quiz : [];
+      if (rawQuiz.length === 0) {
+        normalized.quiz = createEmptyQuiz(dayNum);
+      } else {
+        normalized.quiz = rawQuiz.map((sl, sIdx) => {
+          const rawVersions = Array.isArray(sl.versions) ? sl.versions : [];
+          const normalizedVersions = [];
+          const verCount = Math.max(TARGET_VERSIONS, rawVersions.length);
+          for (let vIdx = 0; vIdx < verCount; vIdx++) {
+            const rv = rawVersions[vIdx];
+            if (!rv) {
+              normalizedVersions.push(createEmptyVersion());
+            } else {
+              const rawOpts = Array.isArray(rv.options) ? rv.options : [];
+              const opts = [0, 1, 2].map(oIdx => ({
+                type: rawOpts[oIdx]?.type || "secenek-metni",
+                text: rawOpts[oIdx]?.text ?? "",
+                ...(rawOpts[oIdx]?.style ? { style: rawOpts[oIdx].style } : {})
+              }));
+              normalizedVersions.push({
+                question: {
+                  type: rv.question?.type || "soru-metni",
+                  text: rv.question?.text ?? "",
+                  correct: rv.question?.correct ?? "",
+                  ...(rv.question?.style ? { style: rv.question.style } : {})
                 },
-                {
-                  type: "cumle-tr-hizali",
-                  words: [
-                    { text: { type: "cumle-tr-kelime", text: "Merhaba," }, sub: { type: "okunus-kelime", text: "" } },
-                    { text: { type: "cumle-tr-kelime", text: "teşekkür ederim!" }, sub: { type: "okunus-kelime", text: "" } }
-                  ]
-                }
-              ]
+                options: opts
+              });
             }
-          ],
-          quiz: createEmptyQuiz(1)
+          }
+          return {
+            id: sl.id || `d${dayNum}-q${sIdx + 1}`,
+            versions: normalizedVersions
+          };
+        });
+        while (normalized.quiz.length < TARGET_SLOTS) {
+          normalized.quiz.push({
+            id: `d${dayNum}-q${normalized.quiz.length + 1}`,
+            versions: [0, 1, 2].map(() => createEmptyVersion())
+          });
+        }
+      }
+
+      return normalized;
+    }
+
+    function createStarterDay(day) {
+      const quizSlots = createEmptyQuiz(day);
+      if (day === 1) {
+        quizSlots[0].versions[0] = {
+          question: { type: "soru-metni", text: "Rumence 'Merhaba' ne demektir?", correct: "Salut" },
+          options: [
+            { type: "secenek-metni", text: "Salut" },
+            { type: "secenek-metni", text: "Mulțumesc" },
+            { type: "secenek-metni", text: "Bine" }
+          ]
         };
       }
       return {
-        day,
-        topic: { paragraphs: [], images: [], tables: [] },
-        vocabulary: [],
-        sentences: [],
-        quiz: createEmptyQuiz(day)
+        day: day,
+        topic: {
+          paragraphs: [
+            {
+              align: "left",
+              listType: "none",
+              indentLevel: 0,
+              spacingAfter: "medium",
+              spans: [
+                { type: "normal-metin", text: "Rumencede günlük selamlaşma oldukça samimidir. Arkadaşlar arasında " },
+                { type: "kelime-ro", text: "Salut" },
+                { type: "normal-metin", text: " kelimesi hem merhaba hem de hoşça kal anlamında kullanılır." }
+              ]
+            }
+          ],
+          images: [],
+          tables: []
+        },
+        vocabulary: day === 1 ? [
+          {
+            id: `d${day}-v1`,
+            fields: [
+              { type: "kelime-tr", text: "merhaba" },
+              { type: "kelime-ro", text: "salut" },
+              { type: "okunus", text: "salut" }
+            ]
+          },
+          {
+            id: `d${day}-v2`,
+            fields: [
+              { type: "kelime-tr", text: "teşekkür ederim" },
+              { type: "kelime-ro", text: "mulțumesc" },
+              { type: "okunus", text: "multsumesk" }
+            ]
+          }
+        ] : [],
+        sentences: day === 1 ? [
+          {
+            id: `d${day}-s1`,
+            fields: [
+              {
+                type: "cumle-ro-hizali",
+                words: [
+                  { text: { type: "cumle-ro-kelime", text: "Salut," }, sub: { type: "okunus-kelime", text: "salut" } },
+                  { text: { type: "cumle-ro-kelime", text: "mulțumesc!" }, sub: { type: "okunus-kelime", text: "multsumesk" } }
+                ]
+              },
+              {
+                type: "cumle-tr-hizali",
+                words: [
+                  { text: { type: "cumle-tr-kelime", text: "Merhaba," }, sub: { type: "okunus-kelime", text: "" } },
+                  { text: { type: "cumle-tr-kelime", text: "teşekkür ederim!" }, sub: { type: "okunus-kelime", text: "" } }
+                ]
+              }
+            ]
+          }
+        ] : [],
+        quiz: quizSlots
       };
     }
 
+    const STORAGE_KEY = "rumence_studio_v1";
     let state = {
       currentDay: 1,
-      activeTab: "topic",       // topic | vocabulary | sentences | quiz | types
-      activeQuizSlot: 0,        // 0..4
-      previewMode: "active",    // active | review
+      activeTab: "topic",        // topic | vocabulary | sentences | quiz | types
+      activeQuizSlot: 0,         // 0..N-1 (varsayılan 0..2)
+      previewMode: "active",     // active | review
       types: JSON.parse(JSON.stringify(DEFAULT_TYPES)),
       daysData: {}
     };
 
-    // Stil ezme (override) modalı geçici bağlamı
-    let overrideTarget = null;
-    let overrideDraft = {};
+    let overrideContext = null; // { targetObj, baseType }
 
     /*************************************************************************
-     * 3. LOCALSTORAGE YÖNETİMİ VE BAŞLATMA
+     * 3. YEREL DEPOLAMA (LOCALSTORAGE) VE YARDIMCI FONKSİYONLAR
      *************************************************************************/
-    const STORAGE_KEY = "rumence_studio_v1";
-
     function loadFromStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed.types) state.types = parsed.types;
-          if (parsed.daysData) state.daysData = parsed.daysData;
+          if (parsed.types) state.types = { ...DEFAULT_TYPES, ...parsed.types };
+          if (parsed.daysData) {
+            Object.keys(parsed.daysData).forEach(k => {
+              state.daysData[k] = normalizeDaySchema(parsed.daysData[k], parseInt(k, 10));
+            });
+          }
           if (parsed.currentDay) state.currentDay = parsed.currentDay;
         }
       } catch (e) {
-        console.error("LocalStorage okuma hatası:", e);
+        console.error("Depolama okuma hatası:", e);
       }
       if (!state.daysData[state.currentDay]) {
         state.daysData[state.currentDay] = createStarterDay(state.currentDay);
@@ -514,15 +638,14 @@
           types: state.types,
           daysData: state.daysData
         }));
-        const statusEl = document.getElementById("saveStatus");
-        if (statusEl) {
-          statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Kaydedildi`;
+        const ind = document.getElementById("saveIndicator");
+        if (ind) {
+          ind.classList.remove("opacity-50");
+          ind.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Kaydedildi (${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })})`;
         }
       } catch (e) {
-        console.error("LocalStorage yazma hatası:", e);
+        showToast("Tarayıcı hafızasına kaydedilemedi!", "error");
       }
-      updateBadges();
-      renderPhonePreview();
     }
 
     function getDayData() {
@@ -532,101 +655,132 @@
       return state.daysData[state.currentDay];
     }
 
-    /*************************************************************************
-     * 4. BİLDİRİM (TOAST) VE TEMA YÖNETİMİ
-     *************************************************************************/
-    function showToast(message, type = "info") {
-      const container = document.getElementById("toastContainer");
-      const toast = document.createElement("div");
-      const colors = {
-        success: "bg-emerald-600 text-white",
-        error: "bg-rose-600 text-white",
-        info: "bg-slate-800 text-white dark:bg-slate-700"
-      };
-      toast.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0`;
-      toast.textContent = message;
-      container.appendChild(toast);
-      requestAnimationFrame(() => {
-        toast.classList.remove("translate-y-2", "opacity-0");
-      });
-      setTimeout(() => {
-        toast.classList.add("opacity-0", "translate-y-2");
-        setTimeout(() => toast.remove(), 300);
-      }, 2800);
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
-    function toggleTheme() {
-      const html = document.documentElement;
-      html.classList.toggle("dark");
-      localStorage.setItem("rumence_theme", html.classList.contains("dark") ? "dark" : "light");
+    function escapeHtmlWithBreaks(str) {
+      return escapeHtml(str).replace(/\r?\n/g, "<br>");
+    }
+
+    function autoResizeTextarea(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = el.scrollHeight + "px";
+    }
+
+    function autoResizeAllTextareas() {
+      document.querySelectorAll("textarea.auto-grow").forEach(autoResizeTextarea);
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const colors = {
+        info: "bg-slate-900 text-white border-slate-700",
+        success: "bg-emerald-600 text-white border-emerald-500",
+        error: "bg-rose-600 text-white border-rose-500"
+      };
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl shadow-lg border text-xs font-semibold flex items-center gap-2 transition-all transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      requestAnimationFrame(() => {
+        el.classList.remove("translate-y-2", "opacity-0");
+      });
+      setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => el.remove(), 250);
+      }, 3000);
+    }
+
+    /*************************************************************************
+     * 4. NAVİGASYON, GÜN YÖNETİMİ VE TEMA
+     *************************************************************************/
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("bg-white", "dark:bg-slate-800", "shadow-sm", "text-indigo-600", "dark:text-indigo-400");
+        btn.classList.add("text-slate-600", "dark:text-slate-400", "hover:bg-white/60", "dark:hover:bg-slate-800/60");
+      });
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-white", "dark:bg-slate-800", "shadow-sm", "text-indigo-600", "dark:text-indigo-400");
+        activeBtn.classList.remove("text-slate-600", "dark:text-slate-400");
+      }
+      renderEditor();
       renderPhonePreview();
     }
 
-    function initTheme() {
-      const saved = localStorage.getItem("rumence_theme");
-      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-        document.documentElement.classList.add("dark");
-      }
+    function changeDay(delta) {
+      const next = Math.max(1, state.currentDay + delta);
+      setDay(next);
     }
 
-    /*************************************************************************
-     * 5. GÜN DEĞİŞTİRME VE ID SENKRONİZASYONU
-     *************************************************************************/
     function setDay(val) {
-      const num = Math.max(1, Math.min(365, parseInt(val, 10) || 1));
+      const num = Math.max(1, parseInt(val, 10) || 1);
       state.currentDay = num;
+      state.activeQuizSlot = 0;
       document.getElementById("dayInput").value = num;
-      const d = getDayData();
-      d.day = num;
+      getDayData();
       reindexAllIds();
       saveToStorage();
       renderEditor();
-    }
-
-    function changeDay(delta) {
-      setDay(state.currentDay + delta);
+      renderPhonePreview();
     }
 
     function reindexAllIds() {
       const d = getDayData();
       const day = state.currentDay;
-      d.vocabulary.forEach((item, idx) => {
-        item.id = `d${day}-v${idx + 1}`;
-      });
-      d.sentences.forEach((item, idx) => {
-        item.id = `d${day}-s${idx + 1}`;
-      });
-      d.quiz.forEach((slot, idx) => {
-        slot.id = `d${day}-q${idx + 1}`;
-      });
+      d.day = day;
+      d.vocabulary.forEach((item, idx) => { item.id = `d${day}-v${idx + 1}`; });
+      d.sentences.forEach((item, idx) => { item.id = `d${day}-s${idx + 1}`; });
+      d.quiz.forEach((slot, idx) => { slot.id = `d${day}-q${idx + 1}`; });
     }
 
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.remove("bg-white", "dark:bg-slate-800", "text-indigo-600", "dark:text-indigo-400", "shadow-sm", "ring-1", "ring-slate-200", "dark:ring-slate-700");
-        btn.classList.add("text-slate-600", "dark:text-slate-400", "hover:bg-white/60", "dark:hover:bg-slate-800/60");
-      });
-      const activeBtn = document.getElementById(`tab-${tabName}`);
-      if (activeBtn) {
-        activeBtn.classList.remove("text-slate-600", "dark:text-slate-400", "hover:bg-white/60", "dark:hover:bg-slate-800/60");
-        activeBtn.classList.add("bg-white", "dark:bg-slate-800", "text-indigo-600", "dark:text-indigo-400", "shadow-sm", "ring-1", "ring-slate-200", "dark:ring-slate-700");
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("rumence_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    }
+
+    function toggleMobilePreview() {
+      const modal = document.getElementById("mobilePreviewModal");
+      modal.classList.toggle("hidden");
+      if (!modal.classList.contains("hidden")) {
+        renderPhonePreview();
       }
-      renderEditor();
+    }
+
+    function setPreviewMode(mode) {
+      state.previewMode = mode;
+      const btnA = document.getElementById("prevModeActive");
+      const btnR = document.getElementById("prevModeReview");
+      if (mode === "active") {
+        btnA.className = "px-2 py-1 rounded-md bg-white dark:bg-slate-700 shadow-sm";
+        btnR.className = "px-2 py-1 rounded-md text-slate-600 dark:text-slate-400";
+      } else {
+        btnR.className = "px-2 py-1 rounded-md bg-white dark:bg-slate-700 shadow-sm";
+        btnA.className = "px-2 py-1 rounded-md text-slate-600 dark:text-slate-400";
+      }
       renderPhonePreview();
     }
 
     /*************************************************************************
-     * 6. YARDIMCI STİL ÇÖZÜMLEYİCİ (15 STİL ÖZELLİĞİ MOTORU)
+     * 5. STİL ÇÖZÜMLEYİCİ (15 STİL ÖZELLİĞİ + OVERRIDE)
      *************************************************************************/
-    function resolveStyle(typeName, inlineOverride = {}) {
+    function resolveStyle(typeName, overrideStyle) {
       const base = state.types[typeName] || DEFAULT_STYLE_PROPS;
-      return { ...DEFAULT_STYLE_PROPS, ...base, ...(inlineOverride || {}) };
+      return { ...DEFAULT_STYLE_PROPS, ...base, ...(overrideStyle || {}) };
     }
 
-    function styleToCssAndClasses(resolved, isParagraph = false) {
-      const classes = [];
-      const styles = [];
+    function styleToCssAndClasses(resolved) {
+      let classes = [];
+      let styles = [];
 
       if (resolved.bold) classes.push("font-bold");
       if (resolved.italic) classes.push("italic");
@@ -634,114 +788,67 @@
       if (resolved.strikethrough) classes.push("line-through");
       if (resolved.uppercase) classes.push("uppercase");
       if (resolved.muted) classes.push("opacity-65");
+      if (resolved.letterSpacing === "wide") classes.push("tracking-wider");
 
-      // fontSize
       const sizeMap = { small: "text-xs", normal: "text-sm", large: "text-base", xlarge: "text-lg" };
       classes.push(sizeMap[resolved.fontSize] || "text-sm");
 
-      // letterSpacing
-      if (resolved.letterSpacing === "wide") classes.push("tracking-wider");
-
-      // color & backgroundColor
-      if (resolved.color) styles.push(`color: ${resolved.color}`);
+      if (resolved.color) styles.push(`color:${resolved.color};`);
       if (resolved.backgroundColor) {
-        styles.push(`background-color: ${resolved.backgroundColor}`);
+        styles.push(`background-color:${resolved.backgroundColor};`);
         classes.push("px-1.5 py-0.5 rounded-md");
       }
-
-      // boxType (vurgu kutusu)
       if (resolved.boxType && resolved.boxType !== "none") {
-        classes.push("block p-3 rounded-xl border-l-4 my-1.5");
-        if (resolved.boxType === "info") classes.push("bg-blue-50/90 border-blue-500 text-blue-900 dark:bg-blue-950/60 dark:text-blue-200");
-        if (resolved.boxType === "warning") classes.push("bg-amber-50/90 border-amber-500 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200");
-        if (resolved.boxType === "example") classes.push("bg-emerald-50/90 border-emerald-500 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200");
+        classes.push("block p-3 rounded-xl border my-1.5");
+        if (resolved.boxType === "info") classes.push("border-blue-300 bg-blue-50/80 text-blue-900");
+        if (resolved.boxType === "warning") classes.push("border-amber-300 bg-amber-50/90 text-amber-900");
+        if (resolved.boxType === "example") classes.push("border-emerald-300 bg-emerald-50/80 text-emerald-900");
       }
 
-      if (isParagraph) {
-        const alignMap = { left: "text-left", center: "text-center", right: "text-right" };
-        classes.push(alignMap[resolved.align] || "text-left");
-
-        const indentMap = { 0: "pl-0", 1: "pl-4", 2: "pl-8", 3: "pl-12" };
-        classes.push(indentMap[resolved.indentLevel] || "pl-0");
-
-        const spaceMap = { none: "mb-0", small: "mb-1.5", medium: "mb-3", large: "mb-5" };
-        classes.push(spaceMap[resolved.spacingAfter] || "mb-3");
-
-        if (resolved.listType === "bullet") classes.push("list-disc list-inside");
-        if (resolved.listType === "number") classes.push("list-decimal list-inside");
-      }
-
-      return { className: classes.join(" "), styleAttr: styles.join("; ") };
-    }
-
-    function getTypeOptionsHTML(selectedType) {
-      return Object.keys(state.types).map(t =>
-        `<option value="${escapeHtml(t)}" ${t === selectedType ? "selected" : ""}>${escapeHtml(t)}</option>`
-      ).join("");
-    }
-
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return { className: classes.join(" "), inlineStyle: styles.join(" ") };
     }
 
     /*************************************************************************
-     * 7. ANA EDİTÖR YÖNLENDİRİCİSİ
+     * 6. ANA EDİTÖR YÖNLENDİRİCİSİ
      *************************************************************************/
     function renderEditor() {
+      updateBadges();
       const container = document.getElementById("editorContainer");
-      switch (state.activeTab) {
-        case "topic":
-          container.innerHTML = renderTopicEditor();
-          break;
-        case "vocabulary":
-          container.innerHTML = renderVocabularyEditor();
-          break;
-        case "sentences":
-          container.innerHTML = renderSentencesEditor();
-          break;
-        case "quiz":
-          container.innerHTML = renderQuizEditor();
-          break;
-        case "types":
-          container.innerHTML = renderTypesEditor();
-          break;
-      }
+      if (state.activeTab === "topic") container.innerHTML = renderTopicEditor();
+      else if (state.activeTab === "vocabulary") container.innerHTML = renderVocabEditor();
+      else if (state.activeTab === "sentences") container.innerHTML = renderSentencesEditor();
+      else if (state.activeTab === "quiz") container.innerHTML = renderQuizEditor();
+      else if (state.activeTab === "types") container.innerHTML = renderTypesEditor();
+      requestAnimationFrame(autoResizeAllTextareas);
     }
 
     /*************************************************************************
-     * 8. BÖLÜM 1: KONU ANLATIMI EDİTÖRÜ
+     * 7. BÖLÜM 1: KONU ANLATIMI EDİTÖRÜ (PARAGRAFLAR, SPANS, TABLOLAR, GÖRSELLER)
      *************************************************************************/
     function renderTopicEditor() {
       const topic = getDayData().topic;
+      const typeKeys = Object.keys(state.types);
 
       const paragraphsHTML = topic.paragraphs.map((p, pIdx) => {
         const spansHTML = p.spans.map((sp, sIdx) => {
           const hasOverride = sp.style && Object.keys(sp.style).length > 0;
           return `
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
-              <div class="flex items-center gap-1.5 shrink-0">
-                <span class="text-[11px] font-mono text-slate-400 w-5">#${sIdx + 1}</span>
-                <select onchange="updateSpan(${pIdx}, ${sIdx}, 'type', this.value)"
-                  class="text-xs font-mono font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1.5 focus:ring-2 focus:ring-indigo-500">
-                  ${getTypeOptionsHTML(sp.type)}
-                </select>
-              </div>
-              <input type="text" value="${escapeHtml(sp.text)}" oninput="updateSpan(${pIdx}, ${sIdx}, 'text', this.value)"
-                placeholder="Metin parçasını buraya yazın..."
-                class="flex-1 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              <div class="flex items-center justify-end gap-1 shrink-0">
-                <button onclick="openOverrideForSpan(${pIdx}, ${sIdx})" title="Stil Ezme (Override)"
-                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${hasOverride ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-300'}">
-                  Stil ${hasOverride ? `(${Object.keys(sp.style).length})` : ''}
+            <div class="flex flex-wrap sm:flex-nowrap items-start gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+              <select onchange="updateSpanType(${pIdx}, ${sIdx}, this.value)"
+                class="w-full sm:w-44 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1.5">
+                ${typeKeys.map(k => `<option value="${escapeHtml(k)}" ${sp.type === k ? "selected" : ""}>${escapeHtml(k)}</option>`).join("")}
+              </select>
+              <textarea rows="1" oninput="updateSpanText(${pIdx}, ${sIdx}, this.value); autoResizeTextarea(this);"
+                placeholder="Metin parçası (Enter ile alt satıra geçebilirsiniz)..."
+                class="auto-grow flex-1 min-w-[140px] text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2.5 py-1.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none resize-none overflow-hidden leading-relaxed">${escapeHtml(sp.text)}</textarea>
+              <div class="flex items-center gap-1 shrink-0 pt-0.5">
+                <button onclick="openSpanOverride(${pIdx}, ${sIdx})" title="Element Bazlı Stil Ez (Override)"
+                  class="px-2 py-1.5 rounded-lg text-[11px] font-semibold border transition ${hasOverride ? 'bg-purple-100 dark:bg-purple-900/60 border-purple-400 text-purple-700 dark:text-purple-200' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-500 hover:text-slate-800'}">
+                  Stil ${hasOverride ? '●' : ''}
                 </button>
                 <button onclick="removeSpan(${pIdx}, ${sIdx})" title="Span Sil"
-                  class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">
+                  ✕
                 </button>
               </div>
             </div>
@@ -750,299 +857,261 @@
 
         return `
           <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-bold">Paragraf ${pIdx + 1}</span>
-              </div>
-              <!-- Paragraf Seviyesi Stil Ayarları -->
+            <!-- Paragraf Üst Kontrol Barı -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+              <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">Paragraf #${pIdx + 1}</span>
               <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <select onchange="updateParagraphProp(${pIdx}, 'align', this.value)" title="Hizalama" class="bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 font-medium">
-                  <option value="left" ${p.align === 'left' ? 'selected' : ''}>Sola Hizalı</option>
-                  <option value="center" ${p.align === 'center' ? 'selected' : ''}>Ortala</option>
-                  <option value="right" ${p.align === 'right' ? 'selected' : ''}>Sağa Hizalı</option>
+                <select onchange="updateParagraphProp(${pIdx}, 'align', this.value)" title="Hizalama" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1">
+                  <option value="left" ${p.align === 'left' ? 'selected' : ''}>Sol Hizalı</option>
+                  <option value="center" ${p.align === 'center' ? 'selected' : ''}>Ortalı</option>
+                  <option value="right" ${p.align === 'right' ? 'selected' : ''}>Sağ Hizalı</option>
                 </select>
-                <select onchange="updateParagraphProp(${pIdx}, 'listType', this.value)" title="Liste Tipi" class="bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 font-medium">
-                  <option value="none" ${p.listType === 'none' ? 'selected' : ''}>Liste: Yok</option>
+                <select onchange="updateParagraphProp(${pIdx}, 'listType', this.value)" title="Liste Tipi" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1">
+                  <option value="none" ${p.listType === 'none' ? 'selected' : ''}>Düz Paragraf</option>
                   <option value="bullet" ${p.listType === 'bullet' ? 'selected' : ''}>• Madde İmi</option>
                   <option value="number" ${p.listType === 'number' ? 'selected' : ''}>1. Numaralı</option>
                 </select>
-                <select onchange="updateParagraphProp(${pIdx}, 'indentLevel', parseInt(this.value))" title="Girinti" class="bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 font-medium">
-                  ${[0, 1, 2, 3].map(lvl => `<option value="${lvl}" ${p.indentLevel === lvl ? 'selected' : ''}>Girinti: ${lvl}</option>`).join('')}
+                <select onchange="updateParagraphProp(${pIdx}, 'indentLevel', parseInt(this.value))" title="Girinti Seviyesi" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1">
+                  <option value="0" ${p.indentLevel === 0 ? 'selected' : ''}>Girinti: 0</option>
+                  <option value="1" ${p.indentLevel === 1 ? 'selected' : ''}>Girinti: 1</option>
+                  <option value="2" ${p.indentLevel === 2 ? 'selected' : ''}>Girinti: 2</option>
+                  <option value="3" ${p.indentLevel === 3 ? 'selected' : ''}>Girinti: 3</option>
                 </select>
-                <select onchange="updateParagraphProp(${pIdx}, 'spacingAfter', this.value)" title="Alt Boşluk" class="bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 font-medium">
+                <select onchange="updateParagraphProp(${pIdx}, 'spacingAfter', this.value)" title="Alt Boşluk" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1">
                   <option value="none" ${p.spacingAfter === 'none' ? 'selected' : ''}>Boşluk: Yok</option>
                   <option value="small" ${p.spacingAfter === 'small' ? 'selected' : ''}>Boşluk: Küçük</option>
                   <option value="medium" ${p.spacingAfter === 'medium' ? 'selected' : ''}>Boşluk: Orta</option>
                   <option value="large" ${p.spacingAfter === 'large' ? 'selected' : ''}>Boşluk: Büyük</option>
                 </select>
-                <button onclick="removeParagraph(${pIdx})" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50" title="Paragrafı Sil">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
+                <button onclick="removeParagraph(${pIdx})" class="px-2 py-1 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 font-semibold">Sil</button>
               </div>
             </div>
 
-            <div class="space-y-2">${spansHTML}</div>
+            <!-- Spans Listesi -->
+            <div class="space-y-2">
+              ${spansHTML}
+            </div>
 
-            <button onclick="addSpan(${pIdx})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-600 dark:text-indigo-300 transition">
+            <button onclick="addSpan(${pIdx})" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 pt-1">
               + Metin Parçası (Span) Ekle
             </button>
           </div>
         `;
       }).join("");
 
-      const imagesHTML = topic.images.map((img, iIdx) => `
-        <div class="flex flex-col sm:flex-row gap-2 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <input type="text" value="${escapeHtml(img.path)}" oninput="updateImage(${iIdx}, 'path', this.value)" placeholder="Görsel yolu (örn: images/d1_selam.png)"
-            class="flex-1 text-xs font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2" />
-          <input type="text" value="${escapeHtml(img.caption)}" oninput="updateImage(${iIdx}, 'caption', this.value)" placeholder="Alt yazı (caption)"
-            class="flex-1 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2" />
-          <button onclick="removeImage(${iIdx})" class="px-3 py-2 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">Sil</button>
+      // Tablolar HTML
+      const tablesHTML = topic.tables.map((tbl, tIdx) => `
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-teal-600 dark:text-teal-400">Tablo #${tIdx + 1}</span>
+            <div class="flex items-center gap-2">
+              <button onclick="addTableColumn(${tIdx})" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">+ Sütun</button>
+              <button onclick="addTableRow(${tIdx})" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">+ Satır</button>
+              <button onclick="removeTable(${tIdx})" class="px-2.5 py-1 rounded-lg text-rose-600 text-xs font-semibold">Tabloyu Sil</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr>
+                  ${tbl.headers.map((h, cIdx) => `
+                    <th class="p-1.5 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                      <input type="text" value="${escapeHtml(h.text)}" oninput="updateTableHeader(${tIdx}, ${cIdx}, this.value)"
+                        placeholder="Sütun ${cIdx + 1}" class="w-full bg-transparent font-bold focus:outline-none" />
+                    </th>
+                  `).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${tbl.rows.map((row, rIdx) => `
+                  <tr>
+                    ${row.map((cell, cIdx) => `
+                      <td class="p-1.5 border border-slate-200 dark:border-slate-700 align-top">
+                        <textarea rows="1" oninput="updateTableCell(${tIdx}, ${rIdx}, ${cIdx}, this.value); autoResizeTextarea(this);"
+                          placeholder="Hücre..." class="auto-grow w-full bg-transparent focus:outline-none resize-none overflow-hidden leading-snug">${escapeHtml(cell.text)}</textarea>
+                      </td>
+                    `).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
         </div>
       `).join("");
 
-      const tablesHTML = topic.tables.map((tbl, tIdx) => {
-        const headersHTML = tbl.headers.map((h, cIdx) => `
-          <th class="p-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 min-w-[140px]">
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <select onchange="updateTableHeader(${tIdx}, ${cIdx}, 'type', this.value)" class="text-[10px] font-mono bg-white dark:bg-slate-900 rounded px-1 py-0.5">
-                ${getTypeOptionsHTML(h.type)}
-              </select>
-              ${tbl.headers.length > 1 ? `<button onclick="removeTableCol(${tIdx}, ${cIdx})" class="text-rose-500 text-xs font-bold px-1">×</button>` : ''}
-            </div>
-            <input type="text" value="${escapeHtml(h.text)}" oninput="updateTableHeader(${tIdx}, ${cIdx}, 'text', this.value)" placeholder="Sütun Başlığı"
-              class="w-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-2 py-1" />
-          </th>
-        `).join("");
-
-        const rowsHTML = tbl.rows.map((row, rIdx) => `
-          <tr>
-            ${row.map((cell, cIdx) => `
-              <td class="p-2 border border-slate-200 dark:border-slate-700">
-                <select onchange="updateTableCell(${tIdx}, ${rIdx}, ${cIdx}, 'type', this.value)" class="text-[10px] font-mono bg-slate-100 dark:bg-slate-800 rounded px-1 py-0.5 mb-1 w-full">
-                  ${getTypeOptionsHTML(cell.type)}
-                </select>
-                <input type="text" value="${escapeHtml(cell.text)}" oninput="updateTableCell(${tIdx}, ${rIdx}, ${cIdx}, 'text', this.value)" placeholder="Hücre metni"
-                  class="w-full text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2 py-1" />
-              </td>
-            `).join("")}
-            <td class="p-2 border border-slate-200 dark:border-slate-700 text-center w-10">
-              <button onclick="removeTableRow(${tIdx}, ${rIdx})" class="text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950 p-1 rounded">×</button>
-            </td>
-          </tr>
-        `).join("");
-
-        return `
-          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-600 dark:text-slate-300">Tablo #${tIdx + 1}</span>
-              <div class="flex items-center gap-1.5">
-                <button onclick="addTableCol(${tIdx})" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200">+ Sütun</button>
-                <button onclick="addTableRow(${tIdx})" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">+ Satır</button>
-                <button onclick="removeTable(${tIdx})" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950">Tabloyu Sil</button>
-              </div>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full border-collapse text-left">
-                <thead><tr>${headersHTML}<th class="w-10 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></th></tr></thead>
-                <tbody>${rowsHTML}</tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      }).join("");
+      // Görseller HTML
+      const imagesHTML = topic.images.map((img, iIdx) => `
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap sm:flex-nowrap items-start gap-2.5">
+          <span class="text-xs font-bold text-slate-400 shrink-0 pt-2">Görsel #${iIdx + 1}</span>
+          <input type="text" value="${escapeHtml(img.path)}" oninput="updateImage(${iIdx}, 'path', this.value)"
+            placeholder="Dosya yolu (örn: images/d1_selam.png)" class="flex-1 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 font-mono" />
+          <textarea rows="1" oninput="updateImage(${iIdx}, 'caption', this.value); autoResizeTextarea(this);"
+            placeholder="Alt açıklama (Enter ile alt satıra geçilebilir)..." class="auto-grow flex-1 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 resize-none overflow-hidden leading-relaxed">${escapeHtml(img.caption)}</textarea>
+          <button onclick="removeImage(${iIdx})" class="px-2.5 py-2 rounded-xl text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-xs font-semibold">Sil</button>
+        </div>
+      `).join("");
 
       return `
-        <div class="space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-lg font-extrabold tracking-tight">Bölüm 1: Konu Anlatımı</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Paragraflar StyledText + Type kurallarına tabidir; görseller ve tablolar bağımsız yapısal düğümlerdir.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Paragraflar içinde farklı stil tiplerini (spans) birleştirebilir, bağımsız tablo ve görseller ekleyebilirsiniz.</p>
             </div>
-            <button onclick="addParagraph()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
-              + Yeni Paragraf Ekle
-            </button>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="addParagraph()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm">+ Paragraf</button>
+              <button onclick="addTable()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm">+ Tablo</button>
+              <button onclick="addImage()" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold shadow-sm">+ Görsel</button>
+            </div>
           </div>
 
-          <div class="space-y-4">
-            ${paragraphsHTML || `<div class="p-8 text-center rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400">Henüz paragraf eklenmedi. Yukarıdaki butondan yeni bir paragraf oluşturun.</div>`}
-          </div>
-
-          <!-- Görseller Bölümü -->
-          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold">Görseller (images)</h3>
-              <button onclick="addImage()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 transition">+ Görsel Ekle</button>
-            </div>
-            <div class="space-y-2">${imagesHTML}</div>
-          </div>
-
-          <!-- Tablolar Bölümü -->
-          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold">Tablolar (tables)</h3>
-              <button onclick="addTable()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 transition">+ Tablo Ekle</button>
-            </div>
-            <div class="space-y-3">${tablesHTML}</div>
-          </div>
+          <div class="space-y-4">${paragraphsHTML}</div>
+          ${tablesHTML ? `<div class="space-y-3 pt-2">${tablesHTML}</div>` : ''}
+          ${imagesHTML ? `<div class="space-y-2.5 pt-2">${imagesHTML}</div>` : ''}
         </div>
       `;
     }
 
-    // Bölüm 1 Aksiyonları
+    // Konu Anlatımı Eylemleri
     function addParagraph() {
       getDayData().topic.paragraphs.push({
         align: "left", listType: "none", indentLevel: 0, spacingAfter: "medium",
         spans: [{ type: "normal-metin", text: "" }]
       });
-      saveToStorage(); renderEditor();
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
     function removeParagraph(pIdx) {
       getDayData().topic.paragraphs.splice(pIdx, 1);
-      saveToStorage(); renderEditor();
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
-    function updateParagraphProp(pIdx, prop, val) {
-      getDayData().topic.paragraphs[pIdx][prop] = val;
-      saveToStorage();
+    function updateParagraphProp(pIdx, key, val) {
+      getDayData().topic.paragraphs[pIdx][key] = val;
+      saveToStorage(); renderPhonePreview();
     }
     function addSpan(pIdx) {
       getDayData().topic.paragraphs[pIdx].spans.push({ type: "normal-metin", text: "" });
-      saveToStorage(); renderEditor();
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
     function removeSpan(pIdx, sIdx) {
       const spans = getDayData().topic.paragraphs[pIdx].spans;
       if (spans.length > 1) {
         spans.splice(sIdx, 1);
+        saveToStorage(); renderEditor(); renderPhonePreview();
       } else {
-        spans[0].text = "";
+        showToast("Her paragrafta en az 1 metin parçası olmalıdır.", "error");
       }
-      saveToStorage(); renderEditor();
     }
-    function updateSpan(pIdx, sIdx, key, val) {
-      getDayData().topic.paragraphs[pIdx].spans[sIdx][key] = val;
-      saveToStorage();
+    function updateSpanType(pIdx, sIdx, val) {
+      getDayData().topic.paragraphs[pIdx].spans[sIdx].type = val;
+      saveToStorage(); renderPhonePreview();
     }
-    function addImage() {
-      getDayData().topic.images.push({ path: "", caption: "" });
-      saveToStorage(); renderEditor();
+    function updateSpanText(pIdx, sIdx, val) {
+      getDayData().topic.paragraphs[pIdx].spans[sIdx].text = val;
+      saveToStorage(); renderPhonePreview();
     }
-    function updateImage(idx, key, val) {
-      getDayData().topic.images[idx][key] = val;
-      saveToStorage();
+    function openSpanOverride(pIdx, sIdx) {
+      const span = getDayData().topic.paragraphs[pIdx].spans[sIdx];
+      openOverrideModal(span, span.type);
     }
-    function removeImage(idx) {
-      getDayData().topic.images.splice(idx, 1);
-      saveToStorage(); renderEditor();
-    }
+
+    // Tablo ve Görsel Eylemleri
     function addTable() {
       getDayData().topic.tables.push({
-        headers: [{ type: "tablo-sutun-basligi", text: "Başlık 1" }, { type: "tablo-sutun-basligi", text: "Başlık 2" }],
+        headers: [{ type: "tablo-sutun-basligi", text: "Rumence" }, { type: "tablo-sutun-basligi", text: "Türkçe" }],
         rows: [[{ type: "normal-metin", text: "" }, { type: "normal-metin", text: "" }]]
       });
-      saveToStorage(); renderEditor();
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
-    function removeTable(idx) {
-      getDayData().topic.tables.splice(idx, 1);
-      saveToStorage(); renderEditor();
+    function removeTable(tIdx) {
+      getDayData().topic.tables.splice(tIdx, 1);
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
-    function addTableCol(tIdx) {
+    function addTableColumn(tIdx) {
       const tbl = getDayData().topic.tables[tIdx];
-      tbl.headers.push({ type: "tablo-sutun-basligi", text: `Başlık ${tbl.headers.length + 1}` });
+      tbl.headers.push({ type: "tablo-sutun-basligi", text: "Yeni Başlık" });
       tbl.rows.forEach(r => r.push({ type: "normal-metin", text: "" }));
-      saveToStorage(); renderEditor();
-    }
-    function removeTableCol(tIdx, cIdx) {
-      const tbl = getDayData().topic.tables[tIdx];
-      tbl.headers.splice(cIdx, 1);
-      tbl.rows.forEach(r => r.splice(cIdx, 1));
-      saveToStorage(); renderEditor();
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
     function addTableRow(tIdx) {
       const tbl = getDayData().topic.tables[tIdx];
       tbl.rows.push(tbl.headers.map(() => ({ type: "normal-metin", text: "" })));
-      saveToStorage(); renderEditor();
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
-    function removeTableRow(tIdx, rIdx) {
-      getDayData().topic.tables[tIdx].rows.splice(rIdx, 1);
-      saveToStorage(); renderEditor();
+    function updateTableHeader(tIdx, cIdx, val) {
+      getDayData().topic.tables[tIdx].headers[cIdx].text = val;
+      saveToStorage(); renderPhonePreview();
     }
-    function updateTableHeader(tIdx, cIdx, key, val) {
-      getDayData().topic.tables[tIdx].headers[cIdx][key] = val;
-      saveToStorage();
+    function updateTableCell(tIdx, rIdx, cIdx, val) {
+      getDayData().topic.tables[tIdx].rows[rIdx][cIdx].text = val;
+      saveToStorage(); renderPhonePreview();
     }
-    function updateTableCell(tIdx, rIdx, cIdx, key, val) {
-      getDayData().topic.tables[tIdx].rows[rIdx][cIdx][key] = val;
-      saveToStorage();
+    function addImage() {
+      getDayData().topic.images.push({ path: "", caption: "" });
+      saveToStorage(); renderEditor(); renderPhonePreview();
+    }
+    function removeImage(iIdx) {
+      getDayData().topic.images.splice(iIdx, 1);
+      saveToStorage(); renderEditor(); renderPhonePreview();
+    }
+    function updateImage(iIdx, key, val) {
+      getDayData().topic.images[iIdx][key] = val;
+      saveToStorage(); renderPhonePreview();
     }
 
     /*************************************************************************
-     * 9. BÖLÜM 2: KELİME HAZİNESİ EDİTÖRÜ
+     * 8. BÖLÜM 2: KELİME HAZİNESİ EDİTÖRÜ (HIZLI TABLO & OTOMATİK ID)
      *************************************************************************/
-    function renderVocabularyEditor() {
+    function renderVocabEditor() {
       const vocab = getDayData().vocabulary;
 
-      const cardsHTML = vocab.map((item, idx) => {
-        const fTr = item.fields[0] || { type: "kelime-tr", text: "" };
-        const fRo = item.fields[1] || { type: "kelime-ro", text: "" };
-        const fOk = item.fields[2] || { type: "okunus", text: "" };
-
-        return `
-          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
-            <div class="flex items-center justify-between lg:w-24 shrink-0">
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">${escapeHtml(item.id)}</span>
-              <button onclick="removeVocab(${idx})" class="lg:hidden p-1.5 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950 rounded-lg">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
-              <div>
-                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Türkçe (kelime-tr)</label>
-                <input type="text" value="${escapeHtml(fTr.text)}" oninput="updateVocabField(${idx}, 0, this.value)"
-                  placeholder="örn: merhaba"
-                  class="w-full text-sm font-medium bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold uppercase tracking-wider text-blue-500 mb-1">Rumence (kelime-ro)</label>
-                <input type="text" value="${escapeHtml(fRo.text)}" oninput="updateVocabField(${idx}, 1, this.value)"
-                  placeholder="örn: salut"
-                  class="w-full text-sm font-bold text-blue-600 dark:text-blue-400 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Fonetik Okunuş (okunus)</label>
-                <input type="text" value="${escapeHtml(fOk.text)}" oninput="updateVocabField(${idx}, 2, this.value)"
-                  onkeydown="if(event.key==='Enter'){ event.preventDefault(); addVocab(true); }"
-                  placeholder="örn: sa-lut (Enter = Yeni Satır)"
-                  class="w-full text-sm italic bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-              </div>
-            </div>
-
-            <button onclick="removeVocab(${idx})" title="Kelimeyi Sil" class="hidden lg:inline-flex p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950 rounded-xl transition shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-            </button>
+      const rowsHTML = vocab.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
+          <div class="md:col-span-2 flex items-center justify-between md:justify-start gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">
+              ${escapeHtml(item.id)}
+            </span>
+            <button onclick="removeVocab(${idx})" class="md:hidden text-xs text-rose-600 font-semibold px-2 py-1">Sil</button>
           </div>
-        `;
-      }).join("");
+          <div class="md:col-span-3">
+            <label class="block md:hidden text-[10px] font-bold text-slate-400 mb-0.5">Türkçe (kelime-tr)</label>
+            <input type="text" value="${escapeHtml(item.fields[0].text)}" oninput="updateVocabField(${idx}, 0, this.value)"
+              placeholder="Türkçe anlamı..." class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div class="md:col-span-3">
+            <label class="block md:hidden text-[10px] font-bold text-slate-400 mb-0.5">Rumence (kelime-ro)</label>
+            <input type="text" value="${escapeHtml(item.fields[1].text)}" oninput="updateVocabField(${idx}, 1, this.value)"
+              placeholder="Rumence kelime..." class="w-full text-xs sm:text-sm font-semibold text-blue-700 dark:text-blue-300 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div class="md:col-span-3">
+            <label class="block md:hidden text-[10px] font-bold text-slate-400 mb-0.5">Fonetik Okunuş (okunus)</label>
+            <input type="text" value="${escapeHtml(item.fields[2].text)}" oninput="updateVocabField(${idx}, 2, this.value)"
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); addVocab(); }"
+              placeholder="Okunuşu (Enter = Yeni satır)" class="w-full text-xs sm:text-sm italic rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div class="hidden md:flex md:col-span-1 justify-end">
+            <button onclick="removeVocab(${idx})" title="Kelimeyi Sil" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">✕</button>
+          </div>
+        </div>
+      `).join("");
 
       return `
-        <div class="space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-lg font-extrabold tracking-tight">Bölüm 2: Kelime Hazinesi</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">ID'ler (<code class="font-mono">d${state.currentDay}-v1</code>...) otomatik üretilir ve sıralanır. Okunuş kutusunda <strong>Enter</strong> tuşuna basarak hızla yeni kelime ekleyebilirsiniz.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Kimlikler (<code class="font-mono">d${state.currentDay}-v1...</code>) otomatik atanır. Son kutuda Enter tuşuna basarak seri giriş yapabilirsiniz.</p>
             </div>
-            <button onclick="addVocab(true)" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
-              + Yeni Kelime Ekle
-            </button>
+            <button onclick="addVocab()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm">+ Yeni Kelime Ekle</button>
           </div>
 
-          <div class="space-y-3" id="vocabListContainer">
-            ${cardsHTML || `<div class="p-8 text-center rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400">Henüz kelime eklenmedi.</div>`}
+          <div class="space-y-2.5">
+            ${rowsHTML || `<div class="p-8 text-center rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-500">Henüz kelime eklenmemiş. "+ Yeni Kelime Ekle" butonuna basın.</div>`}
           </div>
         </div>
       `;
     }
 
-    function addVocab(focusNew = false) {
+    function addVocab() {
       const d = getDayData();
       d.vocabulary.push({
         id: `d${state.currentDay}-v${d.vocabulary.length + 1}`,
@@ -1052,104 +1121,98 @@
           { type: "okunus", text: "" }
         ]
       });
-      reindexAllIds();
-      saveToStorage();
-      renderEditor();
-      if (focusNew) {
-        const inputs = document.querySelectorAll("#vocabListContainer input");
-        if (inputs.length >= 3) inputs[inputs.length - 3].focus();
-      }
-    }
-
-    function updateVocabField(idx, fieldIdx, val) {
-      getDayData().vocabulary[idx].fields[fieldIdx].text = val;
-      saveToStorage();
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
 
     function removeVocab(idx) {
       getDayData().vocabulary.splice(idx, 1);
       reindexAllIds();
-      saveToStorage();
-      renderEditor();
+      saveToStorage(); renderEditor(); renderPhonePreview();
+    }
+
+    function updateVocabField(vIdx, fIdx, val) {
+      getDayData().vocabulary[vIdx].fields[fIdx].text = val;
+      saveToStorage(); renderPhonePreview();
     }
 
     /*************************************************************************
-     * 10. BÖLÜM 3: CÜMLELER (FURİGANA KELİME HİZALAMA EDİTÖRÜ)
+     * 9. BÖLÜM 3: CÜMLELER EDİTÖRÜ (FURİGANA KELİME-KELİME HİZALAMA)
      *************************************************************************/
     function renderSentencesEditor() {
       const sentences = getDayData().sentences;
 
-      const listHTML = sentences.map((sent, sIdx) => {
-        const roWords = sent.fields[0]?.words || [];
-        const trWords = sent.fields[1]?.words || [];
+      const listHTML = sentences.map((s, sIdx) => {
+        const roWords = s.fields[0].words;
+        const trWords = s.fields[1].words;
+        const rawRoSentence = roWords.map(w => w.text.text).join(" ");
+        const rawTrSentence = trWords.map(w => w.text.text).join(" ");
 
-        const rawRoString = roWords.map(w => w.text.text).join(" ");
-        const rawTrString = trWords.map(w => w.text.text).join(" ");
-
-        const furiganaGridHTML = roWords.map((w, wIdx) => `
-          <div class="flex flex-col bg-slate-50 dark:bg-slate-800/80 p-2 rounded-xl border border-slate-200 dark:border-slate-700 min-w-[110px]">
-            <input type="text" value="${escapeHtml(w.text.text)}" oninput="updateSentenceWord(${sIdx}, 0, ${wIdx}, 'text', this.value)"
-              placeholder="Rumence"
-              class="text-xs font-bold text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 mb-1.5 text-center" />
-            <input type="text" value="${escapeHtml(w.sub.text)}" oninput="updateSentenceWord(${sIdx}, 0, ${wIdx}, 'sub', this.value)"
-              placeholder="okunuş"
-              class="text-[11px] italic text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-center" />
+        const wordCardsHTML = roWords.map((w, wIdx) => `
+          <div class="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/70 flex flex-col gap-1.5 min-w-[115px]">
+            <div class="flex items-center justify-between text-[10px] text-amber-700 dark:text-amber-400 font-bold">
+              <span>Kelime #${wIdx + 1}</span>
+              <button onclick="removeRoWord(${sIdx}, ${wIdx})" class="hover:text-rose-600">✕</button>
+            </div>
+            <input type="text" value="${escapeHtml(w.text.text)}" oninput="updateRoWord(${sIdx}, ${wIdx}, 'text', this.value)"
+              placeholder="Rumence" class="w-full text-xs font-bold text-blue-800 dark:text-blue-300 bg-white dark:bg-slate-900 rounded-lg px-2 py-1 border border-slate-200 dark:border-slate-700" />
+            <input type="text" value="${escapeHtml(w.sub.text)}" oninput="updateRoWord(${sIdx}, ${wIdx}, 'sub', this.value)"
+              placeholder="Okunuşu" class="w-full text-[11px] italic text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 rounded-lg px-2 py-1 border border-slate-200 dark:border-slate-700" />
           </div>
         `).join("");
 
         return `
           <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
-              <span class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-mono text-xs font-bold">${escapeHtml(sent.id)}</span>
-              <button onclick="removeSentence(${sIdx})" class="text-xs font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950 px-2.5 py-1 rounded-lg">Cümleyi Sil</button>
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono text-xs font-bold">${escapeHtml(s.id)}</span>
+              <button onclick="removeSentence(${sIdx})" class="text-xs font-semibold text-rose-600 hover:underline">Cümleyi Sil</button>
             </div>
 
-            <!-- Akıllı Rumence Cümle Parçalayıcı -->
-            <div class="space-y-2">
-              <label class="block text-xs font-bold text-blue-600 dark:text-blue-400">1. Rumence Cümle (Yaz ve Kelimelere Böl)</label>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input id="roInput-${sIdx}" type="text" value="${escapeHtml(rawRoString)}"
-                  placeholder="Örn: Bună dimineața, ce faci astăzi?"
-                  class="flex-1 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2" />
-                <button onclick="splitRomanianSentence(${sIdx})" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shrink-0 transition">
-                  Kelimelere Böl & Okunuş Kutusu Aç
-                </button>
+            <!-- Hızlı Cümle Parçalayıcı -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="text-[11px] font-bold text-slate-500">1. Rumence Cümleyi Yazın ve Parçalayın</label>
+                <div class="flex gap-1.5">
+                  <input id="roInput-${sIdx}" type="text" value="${escapeHtml(rawRoSentence)}" placeholder="Örn: Bună dimineața, ce faci?"
+                    class="flex-1 text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
+                  <button onclick="splitRoSentence(${sIdx})" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shrink-0">
+                    Kelimelere Böl
+                  </button>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[11px] font-bold text-slate-500">2. Türkçe Çeviri (sub alanı otomatik "" bırakılır)</label>
+                <input type="text" value="${escapeHtml(rawTrSentence)}" oninput="updateTrSentence(${sIdx}, this.value)"
+                  placeholder="Örn: Günaydın, nasılsın?"
+                  class="w-full text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
               </div>
             </div>
 
-            <!-- Furigana Alt Alta Hizalama Kutuları -->
-            ${roWords.length > 0 ? `
-              <div class="space-y-1.5">
-                <span class="text-[11px] font-semibold text-slate-400">Kelime-Kelime Furigana Hizalama (Üst: Rumence, Alt: Okunuş):</span>
-                <div class="flex flex-wrap gap-2">${furiganaGridHTML}</div>
+            <!-- Furigana Kelime-Okunuş Kutucukları -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold text-slate-500">Kelime Altı Okunuş Hizalaması (Furigana)</span>
+                <button onclick="addRoWord(${sIdx})" class="text-xs font-semibold text-amber-600 hover:underline">+ Tek Kelime Ekle</button>
               </div>
-            ` : ''}
-
-            <!-- Türkçe Çeviri (sub alanı otomatik boş bırakılır) -->
-            <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">2. Türkçe Çeviri (Okunuş alanı otomatik <code class="font-mono">""</code> olarak üretilir)</label>
-              <input type="text" value="${escapeHtml(rawTrString)}" oninput="updateTurkishSentence(${sIdx}, this.value)"
-                placeholder="Örn: Günaydın, bugün nasılsın?"
-                class="w-full text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2" />
+              <div class="flex flex-wrap gap-2">
+                ${wordCardsHTML || `<span class="text-xs text-slate-400 italic">Yukarıya Rumence cümle yazıp "Kelimelere Böl" butonuna basın.</span>`}
+              </div>
             </div>
           </div>
         `;
       }).join("");
 
       return `
-        <div class="space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-lg font-extrabold tracking-tight">Bölüm 3: Cümleler (Furigana Hizalı)</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Rumence cümleyi tek satırda yazıp <strong>Kelimelere Böl</strong> butonuna bastığınızda her kelimenin altına otomatik okunuş kutusu açılır.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Her Rumence kelimenin altına okunuşu hizalanır; Türkçe çeviri kelimelerinde <code class="font-mono">sub</code> boş bırakılır.</p>
             </div>
-            <button onclick="addSentence()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition">
-              + Yeni Cümle Ekle
-            </button>
+            <button onclick="addSentence()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm">+ Yeni Cümle Ekle</button>
           </div>
 
           <div class="space-y-4">
-            ${listHTML || `<div class="p-8 text-center rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400">Henüz cümle eklenmedi.</div>`}
+            ${listHTML || `<div class="p-8 text-center rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-500">Henüz cümle eklenmemiş.</div>`}
           </div>
         </div>
       `;
@@ -1164,90 +1227,111 @@
           { type: "cumle-tr-hizali", words: [] }
         ]
       });
+      saveToStorage(); renderEditor(); renderPhonePreview();
+    }
+
+    function removeSentence(sIdx) {
+      getDayData().sentences.splice(sIdx, 1);
       reindexAllIds();
-      saveToStorage();
-      renderEditor();
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
 
-    function removeSentence(idx) {
-      getDayData().sentences.splice(idx, 1);
-      reindexAllIds();
-      saveToStorage();
-      renderEditor();
+    function splitRoSentence(sIdx) {
+      const input = document.getElementById(`roInput-${sIdx}`);
+      if (!input) return;
+      const tokens = input.value.trim().split(/\s+/).filter(Boolean);
+      const oldWords = getDayData().sentences[sIdx].fields[0].words;
+      getDayData().sentences[sIdx].fields[0].words = tokens.map((tok, i) => ({
+        text: { type: "cumle-ro-kelime", text: tok },
+        sub: { type: "okunus-kelime", text: oldWords[i]?.sub?.text || "" }
+      }));
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
 
-    function splitRomanianSentence(sIdx) {
-      const inputEl = document.getElementById(`roInput-${sIdx}`);
-      if (!inputEl) return;
-      const raw = inputEl.value.trim();
-      const sent = getDayData().sentences[sIdx];
-      const existingWords = sent.fields[0].words || [];
-
-      if (!raw) {
-        sent.fields[0].words = [];
-      } else {
-        const tokens = raw.split(/\s+/);
-        sent.fields[0].words = tokens.map((tok, i) => {
-          // Eğer daha önce aynı pozisyonda okunuş yazılmışsa koru
-          const prevSub = (existingWords[i] && existingWords[i].text.text === tok) ? existingWords[i].sub.text : "";
-          return {
-            text: { type: "cumle-ro-kelime", text: tok },
-            sub: { type: "okunus-kelime", text: prevSub }
-          };
-        });
-      }
-      saveToStorage();
-      renderEditor();
+    function updateTrSentence(sIdx, val) {
+      const tokens = val.trim().split(/\s+/).filter(Boolean);
+      getDayData().sentences[sIdx].fields[1].words = tokens.map(tok => ({
+        text: { type: "cumle-tr-kelime", text: tok },
+        sub: { type: "okunus-kelime", text: "" }
+      }));
+      saveToStorage(); renderPhonePreview();
     }
 
-    function updateSentenceWord(sIdx, fieldIdx, wIdx, part, val) {
-      getDayData().sentences[sIdx].fields[fieldIdx].words[wIdx][part].text = val;
-      saveToStorage();
+    function addRoWord(sIdx) {
+      getDayData().sentences[sIdx].fields[0].words.push({
+        text: { type: "cumle-ro-kelime", text: "" },
+        sub: { type: "okunus-kelime", text: "" }
+      });
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
 
-    function updateTurkishSentence(sIdx, rawTr) {
-      const trimmed = rawTr.trim();
-      const sent = getDayData().sentences[sIdx];
-      if (!trimmed) {
-        sent.fields[1].words = [];
-      } else {
-        const tokens = trimmed.split(/\s+/);
-        sent.fields[1].words = tokens.map(tok => ({
-          text: { type: "cumle-tr-kelime", text: tok },
-          sub: { type: "okunus-kelime", text: "" }
-        }));
-      }
-      saveToStorage();
+    function removeRoWord(sIdx, wIdx) {
+      getDayData().sentences[sIdx].fields[0].words.splice(wIdx, 1);
+      saveToStorage(); renderEditor(); renderPhonePreview();
+    }
+
+    function updateRoWord(sIdx, wIdx, field, val) {
+      getDayData().sentences[sIdx].fields[0].words[wIdx][field].text = val;
+      saveToStorage(); renderPhonePreview();
     }
 
     /*************************************************************************
-     * 11. BÖLÜM 4: TEST / ALIŞTIRMALAR (5 SLOT x 3 VERSİYON MATRİSİ)
+     * 10. BÖLÜM 4: TEST / ALIŞTIRMALAR (3 SLOT × 3 VERSİYON = 9 SORU)
      *************************************************************************/
-    function isVersionComplete(v) {
-      const hasQ = v.question.text.trim().length > 0;
-      const allOpts = v.options.length === 3 && v.options.every(o => o.text.trim().length > 0);
-      const validCorrect = v.question.correct.trim().length > 0 && v.options.some(o => o.text === v.question.correct);
-      return hasQ && allOpts && validCorrect;
+    function isVersionComplete(ver) {
+      return ver.question.text.trim() !== "" &&
+             ver.options.every(o => o.text.trim() !== "") &&
+             ver.question.correct.trim() !== "" &&
+             ver.options.some(o => o.text === ver.question.correct);
     }
 
     function renderQuizEditor() {
       const quiz = getDayData().quiz;
+      if (state.activeQuizSlot >= quiz.length) {
+        state.activeQuizSlot = 0;
+      }
       const activeSlotIdx = state.activeQuizSlot;
       const slot = quiz[activeSlotIdx];
+      const hasLegacyExtraSlots = quiz.length > TARGET_SLOTS;
+
+      const legacyBannerHTML = hasLegacyExtraSlots ? `
+        <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-xs font-extrabold text-amber-800 dark:text-amber-300">
+              <span>⚠️ Eski Format Algılandı (${quiz.length} Slot × 3 Versiyon = ${quiz.length * 3} Soru)</span>
+            </div>
+            <p class="text-[11px] text-amber-700/90 dark:text-amber-300/80">
+              Bu dosya eski 5 slotlu şemaya sahip. Tüm verileriniz korunarak yüklendi; dilerseniz tek tıkla güncel <strong>3 Slot × 3 Versiyon (9 Soru)</strong> formatına dönüştürebilirsiniz.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="removeQuizSlot(${activeSlotIdx})" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 hover:bg-amber-100 transition">
+              Aktif Slotu (Slot ${activeSlotIdx + 1}) Sil
+            </button>
+            <button onclick="convertQuizToThreeSlots()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition">
+              İlk 3 Slotu Tut (9 Soruya Dönüştür)
+            </button>
+          </div>
+        </div>
+      ` : '';
 
       const slotPillsHTML = quiz.map((sl, idx) => {
         const doneCount = sl.versions.filter(isVersionComplete).length;
+        const totalVer = sl.versions.length;
         const isSelected = idx === activeSlotIdx;
-        const isAllDone = doneCount === 3;
+        const isAllDone = doneCount === totalVer;
+        const isLegacySlot = idx >= TARGET_SLOTS;
         return `
           <button onclick="selectQuizSlot(${idx})"
-            class="flex-1 min-w-[110px] p-2.5 rounded-2xl border text-left transition ${isSelected
+            class="flex-1 min-w-[115px] p-2.5 rounded-2xl border text-left transition ${isSelected
               ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
-              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-rose-300'}">
+              : (isLegacySlot
+                  ? 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800 hover:border-amber-500'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-rose-300')}">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold">Slot ${idx + 1}</span>
+              <span class="text-xs font-extrabold">Slot ${idx + 1} ${isLegacySlot ? '(Eski)' : ''}</span>
               <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-white/20 text-white' : (isAllDone ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500')}">
-                ${doneCount}/3
+                ${doneCount}/${totalVer}
               </span>
             </div>
             <div class="text-[10px] font-mono mt-1 opacity-75">${escapeHtml(sl.id)}</div>
@@ -1255,60 +1339,48 @@
         `;
       }).join("");
 
-      const versionLabels = [
-        { title: "Versiyon 1 (Orijinal Soru)", badge: "Ana Soru", color: "indigo" },
-        { title: "Versiyon 2 (Alternatif 1)", badge: "1. Yanlışta Gelir", color: "amber" },
-        { title: "Versiyon 3 (Alternatif 2)", badge: "2. Yanlışta Gelir", color: "rose" }
-      ];
-
+      const versionNames = ["Orijinal Soru (Versiyon 1)", "Alternatif 1 (Versiyon 2)", "Alternatif 2 (Versiyon 3)"];
       const versionsHTML = slot.versions.map((ver, vIdx) => {
-        const meta = versionLabels[vIdx];
         const complete = isVersionComplete(ver);
-
         const optionsHTML = ver.options.map((opt, oIdx) => {
-          const isCorrect = opt.text.trim() !== "" && ver.question.correct === opt.text;
+          const isCorrect = opt.text !== "" && opt.text === ver.question.correct;
           return `
-            <div class="flex items-center gap-2 p-2 rounded-xl border transition ${isCorrect
-              ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-400 dark:border-emerald-700'
-              : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700'}">
-              <input type="radio" name="correct-s${activeSlotIdx}-v${vIdx}" ${isCorrect ? "checked" : ""}
-                onchange="setQuizCorrectOption(${activeSlotIdx}, ${vIdx}, ${oIdx})"
+            <div class="flex items-center gap-2">
+              <input type="radio" name="correct_${activeSlotIdx}_${vIdx}" ${isCorrect ? "checked" : ""}
+                onchange="setCorrectOption(${activeSlotIdx}, ${vIdx}, ${oIdx})"
                 title="Doğru cevap olarak işaretle"
-                class="w-4 h-4 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0" />
-              <span class="text-xs font-bold text-slate-400 w-4">${['A', 'B', 'C'][oIdx]}</span>
+                class="w-4 h-4 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
               <input type="text" value="${escapeHtml(opt.text)}"
                 oninput="updateQuizOption(${activeSlotIdx}, ${vIdx}, ${oIdx}, this.value)"
-                placeholder="${oIdx + 1}. seçenek metni..."
-                class="flex-1 text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-rose-500" />
-              ${isCorrect ? `<span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 shrink-0">DOĞRU</span>` : ''}
+                placeholder="Seçenek ${oIdx + 1}..."
+                class="flex-1 text-xs sm:text-sm rounded-xl border px-3 py-2 transition focus:outline-none focus:ring-2 focus:ring-rose-500 ${isCorrect ? 'border-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/40 font-semibold' : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800'}" />
             </div>
           `;
         }).join("");
 
         return `
-          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border ${complete ? 'border-emerald-200 dark:border-emerald-900/60' : 'border-slate-200 dark:border-slate-800'} shadow-sm space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-extrabold">${meta.title}</span>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">${meta.badge}</span>
-              </div>
-              <span class="text-[11px] font-semibold ${complete ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-500'}">
-                ${complete ? '✓ Hazır' : 'Eksik Alan Var'}
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border ${complete ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold ${vIdx === 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-600 dark:text-slate-300'}">
+                ${versionNames[vIdx] || `Versiyon ${vIdx + 1}`}
+              </span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${complete ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">
+                ${complete ? '✓ Hazır' : 'Eksik'}
               </span>
             </div>
 
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 mb-1">Soru Metni (soru-metni)</label>
-              <input type="text" value="${escapeHtml(ver.question.text)}"
-                oninput="updateQuizQuestion(${activeSlotIdx}, ${vIdx}, this.value)"
-                placeholder="Örn: Rumence 'merhaba' ne demektir?"
-                class="w-full text-sm font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">Soru Metni (Enter ile alt satıra geçebilirsiniz)</label>
+              <textarea rows="1"
+                oninput="updateQuizQuestion(${activeSlotIdx}, ${vIdx}, this.value); autoResizeTextarea(this);"
+                placeholder="Örn: 'Teşekkür ederim' ifadesinin Rumencesi hangisidir?"
+                class="auto-grow w-full text-xs sm:text-sm font-semibold rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 focus:ring-2 focus:ring-rose-500 focus:outline-none resize-none overflow-hidden leading-relaxed">${escapeHtml(ver.question.text)}</textarea>
             </div>
 
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <label class="text-[11px] font-bold text-slate-500">3 Seçenek (Doğru cevabı solundaki yuvarlakla işaretleyin)</label>
-                <span class="text-[10px] font-mono text-slate-400">correct: "${escapeHtml(ver.question.correct)}"</span>
+                <label class="text-[11px] font-bold text-slate-500">Seçenekler (Sabit 3 Seçenek — Doğru olanı solundaki daireyle seçin)</label>
+                <span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">correct: "${escapeHtml(ver.question.correct)}"</span>
               </div>
               ${optionsHTML}
             </div>
@@ -1319,11 +1391,13 @@
       return `
         <div class="space-y-5">
           <div>
-            <h2 class="text-lg font-extrabold tracking-tight">Bölüm 4: Test / Alıştırmalar (5 Slot × 3 Versiyon)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Her gün 5 soru slotundan oluşur. Yanlış cevaplanan sorunun yerine sıradaki alternatif versiyon gelir (toplam 15 soru).</p>
+            <h2 class="text-lg font-extrabold tracking-tight">Bölüm 4: Test / Alıştırmalar (${quiz.length} Slot × 3 Versiyon = ${quiz.length * 3} Soru)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Her gün 3 ana soru slotundan oluşur ve her slotun 3 versiyonu vardır (toplam 9 soru). Yanlış cevaplanan sorunun yerine sıradaki alternatif versiyon gelir.</p>
           </div>
 
-          <!-- 5 Slot Seçici -->
+          ${legacyBannerHTML}
+
+          <!-- Slot Seçici -->
           <div class="flex gap-2 overflow-x-auto pb-1">${slotPillsHTML}</div>
 
           <!-- Aktif Slotun 3 Versiyonu -->
@@ -1335,342 +1409,250 @@
     function selectQuizSlot(idx) {
       state.activeQuizSlot = idx;
       renderEditor();
+      renderPhonePreview();
+    }
+
+    function removeQuizSlot(slotIdx) {
+      const quiz = getDayData().quiz;
+      if (quiz.length <= TARGET_SLOTS) {
+        showToast("Minimum 3 soru slotu bulunmalıdır.", "error");
+        return;
+      }
+      quiz.splice(slotIdx, 1);
+      if (state.activeQuizSlot >= quiz.length) {
+        state.activeQuizSlot = quiz.length - 1;
+      }
+      reindexAllIds();
+      saveToStorage();
+      renderEditor();
+      showToast("Seçili slot kaldırıldı.", "success");
+    }
+
+    function convertQuizToThreeSlots() {
+      const d = getDayData();
+      d.quiz = d.quiz.slice(0, TARGET_SLOTS);
+      d.quiz.forEach(sl => {
+        if (sl.versions.length > TARGET_VERSIONS) {
+          sl.versions = sl.versions.slice(0, TARGET_VERSIONS);
+        }
+        while (sl.versions.length < TARGET_VERSIONS) {
+          sl.versions.push(createEmptyVersion());
+        }
+      });
+      state.activeQuizSlot = 0;
+      reindexAllIds();
+      saveToStorage();
+      renderEditor();
+      showToast("Test yapısı 3 Slot × 3 Versiyon (9 Soru) formatına dönüştürüldü.", "success");
     }
 
     function updateQuizQuestion(slotIdx, verIdx, val) {
       getDayData().quiz[slotIdx].versions[verIdx].question.text = val;
-      saveToStorage();
+      saveToStorage(); renderPhonePreview();
     }
 
     function updateQuizOption(slotIdx, verIdx, optIdx, val) {
       const ver = getDayData().quiz[slotIdx].versions[verIdx];
-      const oldText = ver.options[optIdx].text;
+      const wasCorrect = ver.options[optIdx].text !== "" && ver.options[optIdx].text === ver.question.correct;
       ver.options[optIdx].text = val;
-      // Eğer bu seçenek doğru cevap olarak işaretliyse question.correct değerini de senkronize güncelle
-      if (ver.question.correct === oldText && oldText !== "") {
+      if (wasCorrect) {
         ver.question.correct = val;
       }
-      saveToStorage();
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
 
-    function setQuizCorrectOption(slotIdx, verIdx, optIdx) {
+    function setCorrectOption(slotIdx, verIdx, optIdx) {
       const ver = getDayData().quiz[slotIdx].versions[verIdx];
       ver.question.correct = ver.options[optIdx].text;
-      saveToStorage();
-      renderEditor();
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
 
     /*************************************************************************
-     * 12. TYPE REGISTRY (types.json - 15 STİL ÖZELLİĞİ) EDİTÖRÜ
+     * 11. TYPE REGISTRY (types.json) EDİTÖRÜ (15 STİL ÖZELLİĞİ)
      *************************************************************************/
     function renderTypesEditor() {
       const typeKeys = Object.keys(state.types);
 
-      const cardsHTML = typeKeys.map(key => {
-        const st = { ...DEFAULT_STYLE_PROPS, ...state.types[key] };
-        const { className, styleAttr } = styleToCssAndClasses(st, true);
-
+      const cardsHTML = typeKeys.map(tKey => {
+        const st = resolveStyle(tKey);
+        const { className, inlineStyle } = styleToCssAndClasses(st);
         return `
-          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-mono text-xs font-bold">${escapeHtml(key)}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300 font-mono text-xs font-bold">${escapeHtml(tKey)}</span>
+                <span class="${className}" style="${inlineStyle}">Örnek Görünüm (Salut!)</span>
               </div>
-              <div class="flex items-center gap-2">
-                <div class="px-3 py-1 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                  <span class="${className}" style="${styleAttr}">Örnek Metin (Salut!)</span>
-                </div>
-                ${!DEFAULT_TYPES[key] ? `<button onclick="deleteType('${escapeHtml(key)}')" class="text-xs font-semibold text-rose-500 hover:bg-rose-50 px-2 py-1 rounded-lg">Sil</button>` : ''}
-              </div>
+              ${!DEFAULT_TYPES[tKey] ? `<button onclick="deleteType('${escapeHtml(tKey)}')" class="text-xs text-rose-600 font-semibold">Tipi Sil</button>` : ''}
             </div>
 
-            <!-- 15 Stil Özelliği Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
-              <!-- 1-4: Metin Biçimleri -->
-              <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer">
-                <input type="checkbox" ${st.bold ? "checked" : ""} onchange="updateTypeProp('${escapeHtml(key)}', 'bold', this.checked)" class="rounded text-purple-600" />
-                <span class="font-bold">1. Bold</span>
+            <!-- 15 Özellik Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2 text-xs">
+              <label class="flex items-center gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                <input type="checkbox" ${st.bold ? "checked" : ""} onchange="updateTypeProp('${tKey}', 'bold', this.checked)" /> Bold
               </label>
-              <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer">
-                <input type="checkbox" ${st.italic ? "checked" : ""} onchange="updateTypeProp('${escapeHtml(key)}', 'italic', this.checked)" class="rounded text-purple-600" />
-                <span class="italic">2. Italic</span>
+              <label class="flex items-center gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                <input type="checkbox" ${st.italic ? "checked" : ""} onchange="updateTypeProp('${tKey}', 'italic', this.checked)" /> Italic
               </label>
-              <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer">
-                <input type="checkbox" ${st.underline ? "checked" : ""} onchange="updateTypeProp('${escapeHtml(key)}', 'underline', this.checked)" class="rounded text-purple-600" />
-                <span class="underline">3. Underline</span>
+              <label class="flex items-center gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                <input type="checkbox" ${st.underline ? "checked" : ""} onchange="updateTypeProp('${tKey}', 'underline', this.checked)" /> Underline
               </label>
-              <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer">
-                <input type="checkbox" ${st.strikethrough ? "checked" : ""} onchange="updateTypeProp('${escapeHtml(key)}', 'strikethrough', this.checked)" class="rounded text-purple-600" />
-                <span class="line-through">4. Strike</span>
+              <label class="flex items-center gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                <input type="checkbox" ${st.strikethrough ? "checked" : ""} onchange="updateTypeProp('${tKey}', 'strikethrough', this.checked)" /> Strike
               </label>
-
-              <!-- 5: Color -->
-              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800">
-                <span>5. Renk</span>
-                <input type="color" value="${st.color || '#1e293b'}" onchange="updateTypeProp('${escapeHtml(key)}', 'color', this.value)" class="w-6 h-6 rounded cursor-pointer bg-transparent" />
-              </div>
-
-              <!-- 6: BackgroundColor -->
-              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800">
-                <span>6. Arkaplan</span>
-                <div class="flex items-center gap-1">
-                  <input type="color" value="${st.backgroundColor || '#ffffff'}" onchange="updateTypeProp('${escapeHtml(key)}', 'backgroundColor', this.value)" class="w-6 h-6 rounded cursor-pointer bg-transparent" />
-                  ${st.backgroundColor ? `<button onclick="updateTypeProp('${escapeHtml(key)}', 'backgroundColor', '')" title="Şeffaf Yap" class="text-[10px] text-rose-500 font-bold">×</button>` : ''}
-                </div>
-              </div>
-
-              <!-- 7: fontSize -->
-              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800">
-                <span class="block text-[10px] text-slate-400">7. Font Boyutu</span>
-                <select onchange="updateTypeProp('${escapeHtml(key)}', 'fontSize', this.value)" class="w-full bg-transparent font-semibold mt-0.5">
-                  ${['small', 'normal', 'large', 'xlarge'].map(v => `<option value="${v}" ${st.fontSize === v ? 'selected' : ''}>${v}</option>`).join('')}
-                </select>
-              </div>
-
-              <!-- 8: align -->
-              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800">
-                <span class="block text-[10px] text-slate-400">8. Hizalama</span>
-                <select onchange="updateTypeProp('${escapeHtml(key)}', 'align', this.value)" class="w-full bg-transparent font-semibold mt-0.5">
-                  ${['left', 'center', 'right'].map(v => `<option value="${v}" ${st.align === v ? 'selected' : ''}>${v}</option>`).join('')}
-                </select>
-              </div>
-
-              <!-- 9: listType -->
-              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800">
-                <span class="block text-[10px] text-slate-400">9. Liste Tipi</span>
-                <select onchange="updateTypeProp('${escapeHtml(key)}', 'listType', this.value)" class="w-full bg-transparent font-semibold mt-0.5">
-                  ${['none', 'bullet', 'number'].map(v => `<option value="${v}" ${st.listType === v ? 'selected' : ''}>${v}</option>`).join('')}
-                </select>
-              </div>
-
-              <!-- 10: indentLevel -->
-              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800">
-                <span class="block text-[10px] text-slate-400">10. Girinti (0-3)</span>
-                <select onchange="updateTypeProp('${escapeHtml(key)}', 'indentLevel', parseInt(this.value))" class="w-full bg-transparent font-semibold mt-0.5">
-                  ${[0, 1, 2, 3].map(v => `<option value="${v}" ${st.indentLevel === v ? 'selected' : ''}>${v}</option>`).join('')}
-                </select>
-              </div>
-
-              <!-- 11: boxType -->
-              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800">
-                <span class="block text-[10px] text-slate-400">11. Vurgu Kutusu</span>
-                <select onchange="updateTypeProp('${escapeHtml(key)}', 'boxType', this.value)" class="w-full bg-transparent font-semibold mt-0.5">
-                  ${['none', 'info', 'warning', 'example'].map(v => `<option value="${v}" ${st.boxType === v ? 'selected' : ''}>${v}</option>`).join('')}
-                </select>
-              </div>
-
-              <!-- 12: letterSpacing -->
-              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800">
-                <span class="block text-[10px] text-slate-400">12. Harf Aralığı</span>
-                <select onchange="updateTypeProp('${escapeHtml(key)}', 'letterSpacing', this.value)" class="w-full bg-transparent font-semibold mt-0.5">
-                  ${['normal', 'wide'].map(v => `<option value="${v}" ${st.letterSpacing === v ? 'selected' : ''}>${v}</option>`).join('')}
-                </select>
-              </div>
-
-              <!-- 13: uppercase -->
-              <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer">
-                <input type="checkbox" ${st.uppercase ? "checked" : ""} onchange="updateTypeProp('${escapeHtml(key)}', 'uppercase', this.checked)" class="rounded text-purple-600" />
-                <span>13. BÜYÜK HARF</span>
+              <label class="flex items-center gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                <input type="checkbox" ${st.uppercase ? "checked" : ""} onchange="updateTypeProp('${tKey}', 'uppercase', this.checked)" /> Uppercase
+              </label>
+              <label class="flex items-center gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                <input type="checkbox" ${st.muted ? "checked" : ""} onchange="updateTypeProp('${tKey}', 'muted', this.checked)" /> Muted
               </label>
 
-              <!-- 14: muted -->
-              <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer">
-                <input type="checkbox" ${st.muted ? "checked" : ""} onchange="updateTypeProp('${escapeHtml(key)}', 'muted', this.checked)" class="rounded text-purple-600" />
-                <span>14. Soluk (Muted)</span>
-              </label>
-
-              <!-- 15: spacingAfter -->
-              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800">
-                <span class="block text-[10px] text-slate-400">15. Alt Boşluk</span>
-                <select onchange="updateTypeProp('${escapeHtml(key)}', 'spacingAfter', this.value)" class="w-full bg-transparent font-semibold mt-0.5">
-                  ${['none', 'small', 'medium', 'large'].map(v => `<option value="${v}" ${st.spacingAfter === v ? 'selected' : ''}>${v}</option>`).join('')}
-                </select>
+              <div class="p-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-between">
+                <span class="text-[11px]">Renk:</span>
+                <input type="color" value="${st.color || '#0f172a'}" onchange="updateTypeProp('${tKey}', 'color', this.value)" class="w-6 h-6 rounded cursor-pointer bg-transparent" />
               </div>
+              <div class="p-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-between">
+                <span class="text-[11px]">ArkaPlan:</span>
+                <input type="color" value="${st.backgroundColor || '#ffffff'}" onchange="updateTypeProp('${tKey}', 'backgroundColor', this.value)" class="w-6 h-6 rounded cursor-pointer bg-transparent" />
+              </div>
+
+              <select onchange="updateTypeProp('${tKey}', 'fontSize', this.value)" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="small" ${st.fontSize === 'small' ? 'selected' : ''}>Boyut: Small</option>
+                <option value="normal" ${st.fontSize === 'normal' ? 'selected' : ''}>Boyut: Normal</option>
+                <option value="large" ${st.fontSize === 'large' ? 'selected' : ''}>Boyut: Large</option>
+                <option value="xlarge" ${st.fontSize === 'xlarge' ? 'selected' : ''}>Boyut: XLarge</option>
+              </select>
+
+              <select onchange="updateTypeProp('${tKey}', 'boxType', this.value)" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="none" ${st.boxType === 'none' ? 'selected' : ''}>Kutu: Yok</option>
+                <option value="info" ${st.boxType === 'info' ? 'selected' : ''}>Kutu: Info</option>
+                <option value="warning" ${st.boxType === 'warning' ? 'selected' : ''}>Kutu: Warning</option>
+                <option value="example" ${st.boxType === 'example' ? 'selected' : ''}>Kutu: Example</option>
+              </select>
+
+              <select onchange="updateTypeProp('${tKey}', 'letterSpacing', this.value)" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="normal" ${st.letterSpacing === 'normal' ? 'selected' : ''}>Harf Ara: Normal</option>
+                <option value="wide" ${st.letterSpacing === 'wide' ? 'selected' : ''}>Harf Ara: Wide</option>
+              </select>
             </div>
           </div>
         `;
       }).join("");
 
       return `
-        <div class="space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-lg font-extrabold tracking-tight">Merkezi Type Registry (types.json)</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">15 stil özelliğini buradan yönetin. Aylık paketle güncellenir, APK güncellemesi gerektirmez.</p>
+              <h2 class="text-lg font-extrabold tracking-tight">Merkezi Stil &amp; Type Registry (<code class="font-mono text-sm">types.json</code>)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">APK güncellemesi gerektirmeden aylık içerik paketiyle güncellenen 15 stil özelliği.</p>
             </div>
             <div class="flex items-center gap-2">
-              <input id="newTypeNameInput" type="text" placeholder="yeni-tip-adi" class="text-xs font-mono bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2" />
-              <button onclick="addNewType()" class="px-4 py-2 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white shadow-sm transition">
-                + Tip Ekle
-              </button>
+              <input id="newTypeInput" type="text" placeholder="yeni-tip-adi" class="text-xs font-mono rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2" />
+              <button onclick="addNewType()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold">+ Tip Ekle</button>
             </div>
           </div>
-
-          <div class="space-y-4">${cardsHTML}</div>
+          <div class="space-y-3">${cardsHTML}</div>
         </div>
       `;
     }
 
-    function updateTypeProp(typeKey, prop, val) {
-      state.types[typeKey][prop] = val;
-      saveToStorage();
-      renderEditor();
+    function updateTypeProp(tKey, prop, val) {
+      state.types[tKey][prop] = val;
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
 
     function addNewType() {
-      const inp = document.getElementById("newTypeNameInput");
-      const raw = (inp?.value || "").trim().toLowerCase().replace(/[^a-z0-9-_]/g, "-");
-      if (!raw) {
-        showToast("Geçerli bir tip adı girin (örn: gramer-notu)", "error");
-        return;
-      }
-      if (state.types[raw]) {
-        showToast("Bu tip adı zaten mevcut!", "error");
-        return;
-      }
-      state.types[raw] = { ...DEFAULT_STYLE_PROPS };
-      saveToStorage();
-      renderEditor();
-      showToast(`"${raw}" tipi eklendi.`, "success");
+      const inp = document.getElementById("newTypeInput");
+      const name = inp.value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, "-");
+      if (!name) return showToast("Geçerli bir tip adı girin.", "error");
+      if (state.types[name]) return showToast("Bu tip zaten mevcut.", "error");
+      state.types[name] = { ...DEFAULT_STYLE_PROPS };
+      inp.value = "";
+      saveToStorage(); renderEditor();
+      showToast(`"${name}" tipi eklendi.`, "success");
     }
 
-    function deleteType(typeKey) {
-      delete state.types[typeKey];
-      saveToStorage();
-      renderEditor();
-      showToast(`"${typeKey}" silindi.`, "info");
+    function deleteType(tKey) {
+      delete state.types[tKey];
+      saveToStorage(); renderEditor();
     }
 
     /*************************************************************************
-     * 13. ELEMENT BAZLI STİL EZME (OVERRIDE) MODALI
+     * 12. ELEMENT BAZLI STİL EZME (OVERRIDE) MODALI
      *************************************************************************/
-    function openOverrideForSpan(pIdx, sIdx) {
-      const span = getDayData().topic.paragraphs[pIdx].spans[sIdx];
-      overrideTarget = span;
-      overrideDraft = JSON.parse(JSON.stringify(span.style || {}));
-
+    function openOverrideModal(targetObj, baseType) {
+      overrideContext = { targetObj, baseType };
+      if (!targetObj.style) targetObj.style = {};
       const body = document.getElementById("overrideModalBody");
-      const baseStyle = state.types[span.type] || DEFAULT_STYLE_PROPS;
+      const base = resolveStyle(baseType);
 
-      const propsList = [
-        { key: "bold", label: "Bold", type: "bool" },
-        { key: "italic", label: "Italic", type: "bool" },
-        { key: "underline", label: "Underline", type: "bool" },
-        { key: "strikethrough", label: "Strikethrough", type: "bool" },
-        { key: "color", label: "Yazı Rengi", type: "color" },
-        { key: "backgroundColor", label: "Arka Plan Rengi", type: "color" },
-        { key: "fontSize", label: "Font Boyutu", type: "select", opts: ["small", "normal", "large", "xlarge"] },
-        { key: "boxType", label: "Vurgu Kutusu", type: "select", opts: ["none", "info", "warning", "example"] },
-        { key: "letterSpacing", label: "Harf Aralığı", type: "select", opts: ["normal", "wide"] },
-        { key: "uppercase", label: "Büyük Harf", type: "bool" },
-        { key: "muted", label: "Soluk (Muted)", type: "bool" }
-      ];
-
-      body.innerHTML = propsList.map(p => {
-        const isActive = overrideDraft[p.key] !== undefined;
-        const currentVal = isActive ? overrideDraft[p.key] : baseStyle[p.key];
-        let controlHTML = "";
-
-        if (p.type === "bool") {
-          controlHTML = `<input type="checkbox" ${currentVal ? "checked" : ""} onchange="setDraftOverride('${p.key}', this.checked)" class="rounded text-indigo-600" />`;
-        } else if (p.type === "color") {
-          controlHTML = `<input type="color" value="${currentVal || '#ef4444'}" onchange="setDraftOverride('${p.key}', this.value)" class="w-8 h-7 rounded cursor-pointer" />`;
-        } else if (p.type === "select") {
-          controlHTML = `<select onchange="setDraftOverride('${p.key}', this.value)" class="text-xs bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1">
-            ${p.opts.map(o => `<option value="${o}" ${currentVal === o ? 'selected' : ''}>${o}</option>`).join('')}
-          </select>`;
-        }
-
-        return `
-          <div class="flex items-center justify-between p-2.5 rounded-xl border ${isActive ? 'border-amber-400 bg-amber-50/40 dark:bg-amber-950/30' : 'border-slate-200 dark:border-slate-800'}">
-            <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-              <input type="checkbox" ${isActive ? "checked" : ""} onchange="toggleDraftOverride('${p.key}', this.checked)" class="rounded text-amber-500" />
-              <span>${p.label}</span>
-            </label>
-            <div>${controlHTML}</div>
+      body.innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs">
+          Temel Tip: <strong class="font-mono text-indigo-600 dark:text-indigo-400">${escapeHtml(baseType)}</strong>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span>Bold (Kalın)</span>
+            <input type="checkbox" ${targetObj.style.bold ?? base.bold ? "checked" : ""} onchange="setOverrideProp('bold', this.checked)" />
+          </label>
+          <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span>Italic (Eğik)</span>
+            <input type="checkbox" ${targetObj.style.italic ?? base.italic ? "checked" : ""} onchange="setOverrideProp('italic', this.checked)" />
+          </label>
+          <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span>Underline (Altı Çizili)</span>
+            <input type="checkbox" ${targetObj.style.underline ?? base.underline ? "checked" : ""} onchange="setOverrideProp('underline', this.checked)" />
+          </label>
+          <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span>Uppercase (Büyük Harf)</span>
+            <input type="checkbox" ${targetObj.style.uppercase ?? base.uppercase ? "checked" : ""} onchange="setOverrideProp('uppercase', this.checked)" />
+          </label>
+          <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span>Metin Rengi</span>
+            <input type="color" value="${targetObj.style.color || base.color || '#000000'}" onchange="setOverrideProp('color', this.value)" />
           </div>
-        `;
-      }).join("");
-
-      document.getElementById("overrideModal").classList.remove("hidden");
+          <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span>Arka Plan</span>
+            <input type="color" value="${targetObj.style.backgroundColor || base.backgroundColor || '#ffffff'}" onchange="setOverrideProp('backgroundColor', this.value)" />
+          </div>
+        </div>
+      `;
+      document.getElementById("styleOverrideModal").classList.remove("hidden");
     }
 
-    function toggleDraftOverride(key, enabled) {
-      if (enabled) {
-        const baseStyle = state.types[overrideTarget.type] || DEFAULT_STYLE_PROPS;
-        overrideDraft[key] = baseStyle[key];
-      } else {
-        delete overrideDraft[key];
-      }
-      // Modalı tazele
-      const pIdx = getDayData().topic.paragraphs.findIndex(p => p.spans.includes(overrideTarget));
-      const sIdx = getDayData().topic.paragraphs[pIdx].spans.indexOf(overrideTarget);
-      openOverrideForSpan(pIdx, sIdx);
-    }
-
-    function setDraftOverride(key, val) {
-      overrideDraft[key] = val;
+    function setOverrideProp(prop, val) {
+      if (!overrideContext) return;
+      overrideContext.targetObj.style[prop] = val;
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
 
     function clearOverrides() {
-      overrideDraft = {};
-      saveOverrides();
-    }
-
-    function saveOverrides() {
-      if (overrideTarget) {
-        if (Object.keys(overrideDraft).length > 0) {
-          overrideTarget.style = { ...overrideDraft };
-        } else {
-          delete overrideTarget.style;
-        }
-      }
+      if (!overrideContext) return;
+      delete overrideContext.targetObj.style;
       closeOverrideModal();
-      saveToStorage();
-      renderEditor();
+      saveToStorage(); renderEditor(); renderPhonePreview();
     }
 
     function closeOverrideModal() {
-      document.getElementById("overrideModal").classList.add("hidden");
-      overrideTarget = null;
+      if (overrideContext && overrideContext.targetObj.style && Object.keys(overrideContext.targetObj.style).length === 0) {
+        delete overrideContext.targetObj.style;
+      }
+      overrideContext = null;
+      document.getElementById("styleOverrideModal").classList.add("hidden");
     }
 
     /*************************************************************************
-     * 14. CANLI ANDROID UYGULAMA ÖNİZLEME MOTORU
+     * 13. CANLI ANDROID TELEFON ÖNİZLEME MOTORU
      *************************************************************************/
-    function setPreviewMode(mode) {
-      state.previewMode = mode;
-      document.getElementById("prevModeActive").className = mode === "active"
-        ? "px-2 py-1 rounded-md bg-white dark:bg-slate-700 shadow-sm"
-        : "px-2 py-1 rounded-md text-slate-600 dark:text-slate-400";
-      document.getElementById("prevModeReview").className = mode === "review"
-        ? "px-2 py-1 rounded-md bg-white dark:bg-slate-700 shadow-sm"
-        : "px-2 py-1 rounded-md text-slate-600 dark:text-slate-400";
-      renderPhonePreview();
-    }
-
     function renderPhonePreview() {
       const d = getDayData();
-      const dayText = `GÜN ${state.currentDay}`;
-      document.getElementById("phoneDayLabel").textContent = dayText;
-      document.getElementById("mobilePhoneDayLabel").textContent = dayText;
-
-      const titles = {
-        topic: "1. Konu Anlatımı",
-        vocabulary: "2. Kelime Hazinesi",
-        sentences: "3. Cümleler",
-        quiz: "4. Test / Alıştırmalar",
-        types: "Stil Önizleme"
-      };
-      const activeTitle = state.previewMode === "review" ? "Hafıza Kartları (15 Soru)" : (titles[state.activeTab] || "");
-      document.getElementById("phoneSectionTitle").textContent = activeTitle;
-      document.getElementById("mobilePhoneSectionTitle").textContent = activeTitle;
-
+      document.getElementById("phoneDayHeader").textContent = `Gün ${state.currentDay}`;
       let html = "";
 
       if (state.previewMode === "review") {
-        // 5 Slot x 3 Versiyon = 15 soruluk salt-okunur Hafıza Kartları görünümü
-        html = `<div class="text-[11px] text-slate-500 mb-2">Gün tamamlandığında açılan 15 soruluk inceleme ekranı:</div>`;
+        // 3 Slot x 3 Versiyon = 9 soruluk salt-okunur Hafıza Kartları görünümü
+        const totalQuestions = d.quiz.reduce((acc, sl) => acc + sl.versions.length, 0);
+        html = `<div class="text-[11px] text-slate-500 mb-2">Gün tamamlandığında açılan ${totalQuestions} soruluk inceleme ekranı:</div>`;
         d.quiz.forEach((slot, sIdx) => {
           slot.versions.forEach((ver, vIdx) => {
             html += `
@@ -1679,193 +1661,145 @@
                   <span>Slot ${sIdx + 1} • V${vIdx + 1}</span>
                   <span class="text-emerald-600 font-bold">✓ ${escapeHtml(ver.question.correct || "-")}</span>
                 </div>
-                <div class="text-xs font-bold">${escapeHtml(ver.question.text || "(Boş soru)")}</div>
+                <div class="text-xs font-bold">${escapeHtmlWithBreaks(ver.question.text || "(Boş soru)")}</div>
               </div>
             `;
           });
         });
       } else if (state.activeTab === "topic" || state.activeTab === "types") {
-        // Konu anlatımı render
         d.topic.paragraphs.forEach(p => {
-          const pStyle = styleToCssAndClasses({ ...DEFAULT_STYLE_PROPS, align: p.align, listType: p.listType, indentLevel: p.indentLevel, spacingAfter: p.spacingAfter }, true);
-          const spansHTML = p.spans.map(sp => {
-            const st = resolveStyle(sp.type, sp.style);
-            const { className, styleAttr } = styleToCssAndClasses(st, false);
-            return `<span class="${className}" style="${styleAttr}">${escapeHtml(sp.text)}</span>`;
+          const alignCls = p.align === "center" ? "text-center" : (p.align === "right" ? "text-right" : "text-left");
+          const spaceCls = p.spacingAfter === "large" ? "mb-5" : (p.spacingAfter === "medium" ? "mb-3" : (p.spacingAfter === "small" ? "mb-1.5" : "mb-0"));
+          const indentStyle = `padding-left:${p.indentLevel * 12}px;`;
+          const spansHtml = p.spans.map(sp => {
+            const { className, inlineStyle } = styleToCssAndClasses(resolveStyle(sp.type, sp.style));
+            return `<span class="${className}" style="${inlineStyle}">${escapeHtmlWithBreaks(sp.text)}</span>`;
           }).join("");
-          html += `<div class="${pStyle.className}">${spansHTML}</div>`;
-        });
-
-        d.topic.images.forEach(img => {
-          html += `
-            <div class="p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center space-y-1.5">
-              <div class="h-24 rounded-xl bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[11px] font-mono text-slate-500 px-2 break-all">
-                🖼 ${escapeHtml(img.path || "görsel-yolu")}
-              </div>
-              ${img.caption ? `<div class="text-[11px] text-slate-500 italic">${escapeHtml(img.caption)}</div>` : ''}
-            </div>
-          `;
+          html += `<div class="${alignCls} ${spaceCls} leading-relaxed" style="${indentStyle}">${p.listType === 'bullet' ? '• ' : ''}${spansHtml}</div>`;
         });
 
         d.topic.tables.forEach(tbl => {
-          html += `
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-100 dark:bg-slate-900">
-                    ${tbl.headers.map(h => {
-                      const st = resolveStyle(h.type, h.style);
-                      const { className, styleAttr } = styleToCssAndClasses(st, false);
-                      return `<th class="p-2 border-b border-slate-200 dark:border-slate-700 ${className}" style="${styleAttr}">${escapeHtml(h.text)}</th>`;
-                    }).join("")}
-                  </tr>
-                </thead>
-                <tbody>
-                  ${tbl.rows.map(r => `
-                    <tr class="border-b last:border-0 border-slate-100 dark:border-slate-700/50">
-                      ${r.map(c => {
-                        const st = resolveStyle(c.type, c.style);
-                        const { className, styleAttr } = styleToCssAndClasses(st, false);
-                        return `<td class="p-2 ${className}" style="${styleAttr}">${escapeHtml(c.text)}</td>`;
-                      }).join("")}
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-          `;
+          html += `<div class="overflow-x-auto my-2 rounded-xl border border-slate-200 dark:border-slate-700"><table class="w-full text-xs"><thead><tr class="bg-slate-100 dark:bg-slate-800">${tbl.headers.map(h => `<th class="p-2 text-left">${escapeHtml(h.text)}</th>`).join("")}</tr></thead><tbody>${tbl.rows.map(r => `<tr class="border-t border-slate-200 dark:border-slate-700">${r.map(c => `<td class="p-2">${escapeHtmlWithBreaks(c.text)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
         });
       } else if (state.activeTab === "vocabulary") {
-        d.vocabulary.forEach(item => {
-          const [tr, ro, ok] = item.fields;
-          const stTr = styleToCssAndClasses(resolveStyle(tr.type, tr.style));
-          const stRo = styleToCssAndClasses(resolveStyle(ro.type, ro.style));
-          const stOk = styleToCssAndClasses(resolveStyle(ok.type, ok.style));
+        d.vocabulary.forEach(v => {
+          const tr = v.fields[0];
+          const ro = v.fields[1];
+          const ok = v.fields[2];
           html += `
-            <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-between gap-2">
+            <div class="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-between">
               <div>
-                <div class="${stRo.className}" style="${stRo.styleAttr}">${escapeHtml(ro.text || "...")}</div>
-                <div class="${stOk.className}" style="${stOk.styleAttr}">[${escapeHtml(ok.text || "okunuş")}]</div>
+                <div class="font-bold text-blue-700 dark:text-blue-300 text-base">${escapeHtml(ro.text || "...")}</div>
+                <div class="text-xs italic text-slate-400 tracking-wider">[ ${escapeHtml(ok.text || "okunuş")} ]</div>
               </div>
-              <div class="text-right">
-                <div class="${stTr.className}" style="${stTr.styleAttr}">${escapeHtml(tr.text || "...")}</div>
-                <div class="text-[10px] font-mono text-slate-400 mt-0.5">${escapeHtml(item.id)}</div>
-              </div>
+              <div class="text-xs font-semibold text-slate-700 dark:text-slate-200 text-right">${escapeHtml(tr.text || "...")}</div>
             </div>
           `;
         });
       } else if (state.activeTab === "sentences") {
-        d.sentences.forEach(sent => {
-          const roWords = sent.fields[0]?.words || [];
-          const trWords = sent.fields[1]?.words || [];
-          const furiganaBlocks = roWords.map(w => {
-            const stW = styleToCssAndClasses(resolveStyle(w.text.type, w.text.style));
-            const stS = styleToCssAndClasses(resolveStyle(w.sub.type, w.sub.style));
-            return `
-              <div class="inline-flex flex-col items-center mr-2 mb-2 px-1.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-900/60">
-                <span class="${stW.className}" style="${stW.styleAttr}">${escapeHtml(w.text.text)}</span>
-                <span class="${stS.className}" style="${stS.styleAttr}">${escapeHtml(w.sub.text || "—")}</span>
-              </div>
-            `;
-          }).join("");
-
-          const trLine = trWords.map(w => {
-            const stT = styleToCssAndClasses(resolveStyle(w.text.type, w.text.style));
-            return `<span class="${stT.className} mr-1" style="${stT.styleAttr}">${escapeHtml(w.text.text)}</span>`;
-          }).join("");
-
+        d.sentences.forEach(s => {
+          const roWords = s.fields[0].words;
+          const trWords = s.fields[1].words;
           html += `
-            <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-2">
-              <div class="flex flex-wrap">${furiganaBlocks}</div>
-              <div class="pt-2 border-t border-slate-100 dark:border-slate-700">${trLine}</div>
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-2.5">
+              <div class="flex flex-wrap gap-2">
+                ${roWords.map(w => `
+                  <div class="flex flex-col items-center bg-slate-50 dark:bg-slate-900 px-2 py-1 rounded-lg">
+                    <span class="font-bold text-blue-700 dark:text-blue-300 text-xs">${escapeHtml(w.text.text)}</span>
+                    <span class="text-[10px] italic text-slate-400">${escapeHtml(w.sub.text || "—")}</span>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
+                ${trWords.map(w => escapeHtml(w.text.text)).join(" ")}
+              </div>
             </div>
           `;
         });
       } else if (state.activeTab === "quiz") {
-        const slot = d.quiz[state.activeQuizSlot];
-        html += `<div class="text-[11px] font-semibold text-slate-500 mb-1">Slot ${state.activeQuizSlot + 1} (${escapeHtml(slot.id)}) — 3 Versiyon Önizleme</div>`;
-        slot.versions.forEach((ver, vIdx) => {
-          const stQ = styleToCssAndClasses(resolveStyle(ver.question.type, ver.question.style));
-          html += `
-            <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-2.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-500">Versiyon ${vIdx + 1}</span>
-              <div class="${stQ.className}" style="${stQ.styleAttr}">${escapeHtml(ver.question.text || "Soru metni girilmedi...")}</div>
-              <div class="space-y-1.5">
-                ${ver.options.map(o => {
-                  const isCorrect = o.text && o.text === ver.question.correct;
-                  const stO = styleToCssAndClasses(resolveStyle(o.type, o.style));
-                  return `
-                    <div class="p-2.5 rounded-xl border text-xs ${isCorrect ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 font-bold' : 'border-slate-200 dark:border-slate-700'}">
-                      <span class="${stO.className}" style="${stO.styleAttr}">${escapeHtml(o.text || "Boş seçenek")}</span>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
+        const slot = d.quiz[state.activeQuizSlot] || d.quiz[0];
+        const ver = slot.versions[0];
+        html = `
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+            <div class="flex justify-between text-[11px] font-bold text-rose-600">
+              <span>Slot ${state.activeQuizSlot + 1} / ${d.quiz.length}</span>
+              <span>Açık Kitap Modu</span>
             </div>
-          `;
-        });
+            <div class="font-bold text-sm">${escapeHtmlWithBreaks(ver.question.text || "Soru metni girilmedi...")}</div>
+            <div class="space-y-2 pt-1">
+              ${ver.options.map(o => `
+                <div class="p-2.5 rounded-xl border ${o.text && o.text === ver.question.correct ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 font-semibold' : 'border-slate-200 dark:border-slate-700'} text-xs">
+                  ${escapeHtml(o.text || "Seçenek...")}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
       }
 
-      if (!html) {
-        html = `<div class="text-center text-xs text-slate-400 py-12">Bu bölümde henüz içerik bulunmuyor.</div>`;
-      }
-
-      document.getElementById("phoneScreenContent").innerHTML = html;
-      document.getElementById("mobilePhoneScreenContent").innerHTML = html;
-    }
-
-    function toggleMobilePreview() {
-      const modal = document.getElementById("mobilePreviewModal");
-      modal.classList.toggle("hidden");
-      renderPhonePreview();
+      const titles = {
+        topic: "1. Konu Anlatımı",
+        vocabulary: "2. Kelime Hazinesi",
+        sentences: "3. Cümleler",
+        quiz: "4. Test / Alıştırmalar",
+        types: "Stil Önizleme"
+      };
+      const totalReviewQ = d.quiz.reduce((acc, sl) => acc + sl.versions.length, 0);
+      const activeTitle = state.previewMode === "review" ? `Hafıza Kartları (${totalReviewQ} Soru)` : (titles[state.activeTab] || "");
+      document.getElementById("phoneSectionTitle").textContent = activeTitle;
+      document.getElementById("mobilePhoneSectionTitle").textContent = activeTitle;
+      document.getElementById("phoneScreenContent").innerHTML = html || `<div class="text-xs text-slate-400 text-center py-10">İçerik eklendikçe burada canlı görünür.</div>`;
+      document.getElementById("mobilePhoneScreenContent").innerHTML = document.getElementById("phoneScreenContent").innerHTML;
     }
 
     /*************************************************************************
-     * 15. DOĞRULAYICI (LINTER) VE ROZET GÜNCELLEME
+     * 14. OTOMATİK DOĞRULAYICI (LINTER)
      *************************************************************************/
     function runLinter() {
       const d = getDayData();
       const issues = [];
 
-      // 1. Konu anlatımı kontrolü
+      // 1. Konu kontrolü
       if (d.topic.paragraphs.length === 0 || d.topic.paragraphs.every(p => p.spans.every(s => !s.text.trim()))) {
-        issues.push({ level: "error", msg: "Bölüm 1 (Konu Anlatımı): En az bir dolu paragraf/metin bulunmalıdır." });
+        issues.push({ level: "error", msg: "Bölüm 1 (Konu Anlatımı): En az bir dolu paragraf olmalıdır." });
       }
-      d.topic.paragraphs.forEach((p, pIdx) => {
-        p.spans.forEach((s, sIdx) => {
-          if (!state.types[s.type]) {
-            issues.push({ level: "error", msg: `Bölüm 1 Paragraf ${pIdx + 1} Span ${sIdx + 1}: "${s.type}" tipi types.json içinde tanımlı değil.` });
-          }
-        });
-      });
 
-      // 2. Kelime hazinesi kontrolü
+      // 2. Kelime kontrolü
       if (d.vocabulary.length === 0) {
         issues.push({ level: "error", msg: "Bölüm 2 (Kelime Hazinesi): En az 1 kelime eklenmelidir." });
+      } else {
+        d.vocabulary.forEach((v, idx) => {
+          if (!v.fields[0].text.trim() || !v.fields[1].text.trim() || !v.fields[2].text.trim()) {
+            issues.push({ level: "error", msg: `Bölüm 2 (${v.id}): Türkçe, Rumence ve Okunuş alanlarının tamamı dolu olmalıdır.` });
+          }
+        });
       }
-      d.vocabulary.forEach((v, idx) => {
-        if (!v.fields[0]?.text.trim() || !v.fields[1]?.text.trim() || !v.fields[2]?.text.trim()) {
-          issues.push({ level: "warning", msg: `Bölüm 2 (${v.id}): Türkçe, Rumence veya okunuş alanlarından biri boş.` });
-        }
-      });
 
-      // 3. Cümleler kontrolü
+      // 3. Cümle kontrolü
       if (d.sentences.length === 0) {
         issues.push({ level: "error", msg: "Bölüm 3 (Cümleler): En az 1 cümle eklenmelidir." });
+      } else {
+        d.sentences.forEach(s => {
+          if (s.fields[0].words.length === 0) {
+            issues.push({ level: "error", msg: `Bölüm 3 (${s.id}): Rumence kelimeler parçalanmamış.` });
+          }
+          if (s.fields[1].words.length === 0) {
+            issues.push({ level: "error", msg: `Bölüm 3 (${s.id}): Türkçe çeviri cümlesi girilmemiş.` });
+          }
+        });
       }
-      d.sentences.forEach((s) => {
-        const roWords = s.fields[0]?.words || [];
-        const trWords = s.fields[1]?.words || [];
-        if (roWords.length === 0 || trWords.length === 0) {
-          issues.push({ level: "error", msg: `Bölüm 3 (${s.id}): Rumence ve Türkçe cümleler kelimelere bölünmüş olmalıdır.` });
-        }
-        if (roWords.some(w => !w.sub.text.trim())) {
-          issues.push({ level: "warning", msg: `Bölüm 3 (${s.id}): Okunuşu girilmemiş Rumence kelimeler var.` });
-        }
-      });
 
-      // 4. Test (5 Slot x 3 Versiyon) kontrolü
+      // 4. Test (3 Slot x 3 Versiyon = 9 Soru) kontrolü
+      if (d.quiz.length !== TARGET_SLOTS) {
+        issues.push({
+          level: "warning",
+          msg: `Bölüm 4 (Test): Güncel mimaride ${TARGET_SLOTS} slot (9 soru) önerilir; şu an ${d.quiz.length} slot (${d.quiz.length * 3} soru) mevcut.`
+        });
+      }
       d.quiz.forEach((slot, sIdx) => {
+        if (slot.versions.length !== TARGET_VERSIONS) {
+          issues.push({ level: "error", msg: `Bölüm 4 Slot ${sIdx + 1} (${slot.id}): Tam olarak ${TARGET_VERSIONS} versiyon bulunmalıdır.` });
+        }
         slot.versions.forEach((ver, vIdx) => {
           const label = `Bölüm 4 Slot ${sIdx + 1} (${slot.id}) - Versiyon ${vIdx + 1}`;
           if (!ver.question.text.trim()) {
@@ -1889,15 +1823,26 @@
       document.getElementById("badge-sentences").textContent = d.sentences.length;
 
       let completedVersions = 0;
-      d.quiz.forEach(sl => sl.versions.forEach(v => { if (isVersionComplete(v)) completedVersions++; }));
-      document.getElementById("badge-quiz").textContent = `${completedVersions}/15`;
+      let totalVersions = 0;
+      d.quiz.forEach(sl => sl.versions.forEach(v => {
+        totalVersions++;
+        if (isVersionComplete(v)) completedVersions++;
+      }));
+      document.getElementById("badge-quiz").textContent = `${completedVersions}/${totalVersions}`;
+
+      const prevReviewBtn = document.getElementById("prevModeReview");
+      if (prevReviewBtn) {
+        prevReviewBtn.textContent = `Hafıza Kartları (${totalVersions})`;
+      }
 
       const issues = runLinter();
-      const linterBadge = document.getElementById("linterBadge");
-      linterBadge.textContent = issues.length;
-      linterBadge.className = issues.length === 0
-        ? "px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500 text-white"
-        : "px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-500 text-white";
+      const badge = document.getElementById("linterBadge");
+      badge.textContent = issues.length;
+      if (issues.length === 0) {
+        badge.className = "px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-200 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-100 font-bold";
+      } else {
+        badge.className = "px-1.5 py-0.2 text-[10px] rounded-full bg-amber-200 dark:bg-amber-800 font-bold";
+      }
     }
 
     function openLinterModal() {
@@ -1905,19 +1850,15 @@
       const body = document.getElementById("linterModalBody");
       if (issues.length === 0) {
         body.innerHTML = `
-          <div class="p-6 text-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 space-y-2">
-            <div class="text-2xl">🎉</div>
-            <div class="text-sm font-bold text-emerald-700 dark:text-emerald-300">Kusursuz! Gün ${state.currentDay} tüm mimari kurallara %100 uyumlu.</div>
-            <div class="text-xs text-emerald-600/80 dark:text-emerald-400/80">JSON çıktısını güvenle dışa aktarabilirsiniz.</div>
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 font-semibold flex items-center gap-3">
+            <span class="text-xl">🎉</span>
+            <div>Gün ${state.currentDay} için tüm şema kuralları ve zorunlu alanlar eksiksiz! Dışa aktarmaya hazır.</div>
           </div>
         `;
       } else {
         body.innerHTML = issues.map(iss => `
-          <div class="p-3 rounded-xl border text-xs font-medium flex items-start gap-2.5 ${iss.level === 'error'
-            ? 'bg-rose-50/80 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200'
-            : 'bg-amber-50/80 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200'}">
-            <span class="font-bold uppercase text-[10px] px-1.5 py-0.5 rounded bg-white/70 dark:bg-black/30 shrink-0">${iss.level === 'error' ? 'HATA' : 'UYARI'}</span>
-            <span>${escapeHtml(iss.msg)}</span>
+          <div class="p-3 rounded-xl ${iss.level === 'warning' ? 'bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300' : 'bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300'} text-xs font-medium">
+            ${iss.level === 'warning' ? 'ℹ️' : '⚠️'} ${escapeHtml(iss.msg)}
           </div>
         `).join("");
       }
@@ -1929,22 +1870,17 @@
     }
 
     /*************************************************************************
-     * 16. İÇE AKTAR (IMPORT) VE DIŞA AKTAR (EXPORT) İŞLEMLERİ
+     * 15. DIŞA AKTARMA (EXPORT) VE JSON İŞLEMLERİ
      *************************************************************************/
-    function buildExportObject(target) {
+    function getExportPayload(kind) {
       const d = getDayData();
-      if (target === "types") return state.types;
-      if (target === "topic") return { topic: d.topic };
-      if (target === "vocabulary") return { vocabulary: d.vocabulary };
-      if (target === "sentences") return { sentences: d.sentences };
-      if (target === "quiz") return { quiz: d.quiz };
-      return {
-        day: state.currentDay,
-        topic: d.topic,
-        vocabulary: d.vocabulary,
-        sentences: d.sentences,
-        quiz: d.quiz
-      };
+      if (kind === "full") return d;
+      if (kind === "topic") return { topic: d.topic };
+      if (kind === "vocabulary") return d.vocabulary;
+      if (kind === "sentences") return d.sentences;
+      if (kind === "quiz") return d.quiz;
+      if (kind === "types") return state.types;
+      return d;
     }
 
     function openExportModal() {
@@ -1953,7 +1889,8 @@
       document.getElementById("expTopicFileName").textContent = `day_${day}_topic.json`;
       document.getElementById("expVocabFileName").textContent = `day_${day}_vocabulary.json`;
       document.getElementById("expSentFileName").textContent = `day_${day}_sentences.json`;
-      document.getElementById("expQuizFileName").textContent = `day_${day}_quiz.json`;
+      const qCount = getDayData().quiz.reduce((acc, sl) => acc + sl.versions.length, 0);
+      document.getElementById("expQuizFileName").textContent = `day_${day}_quiz.json (${qCount} soru)`;
       updateExportPreview();
       document.getElementById("exportModal").classList.remove("hidden");
     }
@@ -1963,32 +1900,32 @@
     }
 
     function updateExportPreview() {
-      const target = document.getElementById("exportPreviewSelect").value;
-      const obj = buildExportObject(target);
-      document.getElementById("exportJsonCode").textContent = JSON.stringify(obj, null, 2);
+      const kind = document.getElementById("exportPreviewSelect").value;
+      const payload = getExportPayload(kind);
+      document.getElementById("exportJsonCode").textContent = JSON.stringify(payload, null, 2);
     }
 
-    function downloadJSON(target) {
+    function downloadJSON(kind) {
       const day = state.currentDay;
       const fileNames = {
         full: `day_${day}.json`,
-        types: `types.json`,
         topic: `day_${day}_topic.json`,
         vocabulary: `day_${day}_vocabulary.json`,
         sentences: `day_${day}_sentences.json`,
-        quiz: `day_${day}_quiz.json`
+        quiz: `day_${day}_quiz.json`,
+        types: `types.json`
       };
-      const obj = buildExportObject(target);
-      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json;charset=utf-8" });
+      const dataStr = JSON.stringify(getExportPayload(kind), null, 2);
+      const blob = new Blob([dataStr], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = fileNames[target];
+      a.download = fileNames[kind];
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast(`${fileNames[target]} indirildi.`, "success");
+      showToast(`${fileNames[kind]} indirildi!`, "success");
     }
 
     function copyExportJSON() {
@@ -2002,6 +1939,202 @@
       showToast("JSON panoya kopyalandı!", "success");
     }
 
+    /*************************************************************************
+     * 16. PDF OLARAK DIŞA AKTARMA (SIFIR BAĞIMLILIKLI A4 DERS DOKÜMANI)
+     *************************************************************************/
+    function buildPrintDocumentHTML() {
+      const d = getDayData();
+      const day = state.currentDay;
+      const totalQ = d.quiz.reduce((acc, sl) => acc + sl.versions.length, 0);
+
+      // Bölüm 1: Konu Anlatımı
+      const paragraphsHTML = d.topic.paragraphs.map(p => {
+        const alignStyle = p.align === "center" ? "text-align:center;" : (p.align === "right" ? "text-align:right;" : "text-align:left;");
+        const indentPx = (p.indentLevel || 0) * 16;
+        const marginBottom = p.spacingAfter === "large" ? "16px" : (p.spacingAfter === "medium" ? "10px" : (p.spacingAfter === "small" ? "6px" : "2px"));
+        const spansHTML = p.spans.map(sp => {
+          const st = resolveStyle(sp.type, sp.style);
+          const fontSizeMap = { small: "10pt", normal: "11pt", large: "12.5pt", xlarge: "14pt" };
+          const inlineCss = [
+            st.bold ? "font-weight:700;" : "",
+            st.italic ? "font-style:italic;" : "",
+            st.underline ? "text-decoration:underline;" : "",
+            st.strikethrough ? "text-decoration:line-through;" : "",
+            st.uppercase ? "text-transform:uppercase;" : "",
+            st.muted ? "opacity:0.7;" : "",
+            st.letterSpacing === "wide" ? "letter-spacing:0.06em;" : "",
+            `font-size:${fontSizeMap[st.fontSize] || "11pt"};`,
+            st.color ? `color:${st.color};` : "",
+            st.backgroundColor ? `background-color:${st.backgroundColor};padding:2px 5px;border-radius:4px;` : "",
+            st.boxType && st.boxType !== "none" ? "display:block;padding:8px 12px;border-left:4px solid #4f46e5;background:#f8fafc;border-radius:6px;margin:6px 0;" : ""
+          ].join("");
+          return `<span style="${inlineCss}">${escapeHtmlWithBreaks(sp.text)}</span>`;
+        }).join("");
+
+        const prefix = p.listType === "bullet" ? "• " : (p.listType === "number" ? "▪ " : "");
+        return `<div class="print-avoid-break" style="${alignStyle}padding-left:${indentPx}px;margin-bottom:${marginBottom};line-height:1.55;">${prefix}${spansHTML}</div>`;
+      }).join("");
+
+      const tablesHTML = d.topic.tables.map(tbl => `
+        <table class="print-avoid-break" style="width:100%;border-collapse:collapse;margin:10px 0;font-size:10pt;">
+          <thead>
+            <tr style="background:#f1f5f9;">
+              ${tbl.headers.map(h => `<th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;font-weight:700;">${escapeHtml(h.text)}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${tbl.rows.map(r => `
+              <tr>
+                ${r.map(c => `<td style="border:1px solid #cbd5e1;padding:6px 8px;">${escapeHtmlWithBreaks(c.text)}</td>`).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `).join("");
+
+      const imagesHTML = d.topic.images.length > 0 ? `
+        <div style="margin-top:8px;font-size:9.5pt;color:#475569;">
+          ${d.topic.images.map(img => `<div class="print-avoid-break" style="padding:4px 8px;border:1px dashed #cbd5e1;border-radius:6px;margin-bottom:4px;">🖼 <strong>Görsel:</strong> ${escapeHtml(img.path)} ${img.caption ? `— <em>${escapeHtmlWithBreaks(img.caption)}</em>` : ""}</div>`).join("")}
+        </div>
+      ` : "";
+
+      // Bölüm 2: Kelime Hazinesi Tablosu
+      const vocabTableHTML = d.vocabulary.length > 0 ? `
+        <table style="width:100%;border-collapse:collapse;font-size:10.5pt;">
+          <thead>
+            <tr style="background:#ecfdf5;color:#065f46;">
+              <th style="border:1px solid #a7f3d0;padding:7px 9px;text-align:left;width:75px;">ID</th>
+              <th style="border:1px solid #a7f3d0;padding:7px 9px;text-align:left;">Türkçe</th>
+              <th style="border:1px solid #a7f3d0;padding:7px 9px;text-align:left;">Rumence</th>
+              <th style="border:1px solid #a7f3d0;padding:7px 9px;text-align:left;">Fonetik Okunuş</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${d.vocabulary.map(v => `
+              <tr class="print-avoid-break">
+                <td style="border:1px solid #cbd5e1;padding:6px 9px;font-family:'JetBrains Mono',monospace;font-size:9pt;color:#64748b;">${escapeHtml(v.id)}</td>
+                <td style="border:1px solid #cbd5e1;padding:6px 9px;font-weight:600;">${escapeHtml(v.fields[0]?.text || "")}</td>
+                <td style="border:1px solid #cbd5e1;padding:6px 9px;font-weight:700;color:#1d4ed8;">${escapeHtml(v.fields[1]?.text || "")}</td>
+                <td style="border:1px solid #cbd5e1;padding:6px 9px;font-style:italic;color:#475569;">${escapeHtml(v.fields[2]?.text || "")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      ` : `<p style="font-size:10pt;color:#64748b;">Bu gün için kelime eklenmemiş.</p>`;
+
+      // Bölüm 3: Furigana Hizalı Cümleler
+      const sentencesHTML = d.sentences.length > 0 ? d.sentences.map(s => {
+        const roWords = s.fields[0]?.words || [];
+        const trWords = s.fields[1]?.words || [];
+        const furiganaCells = roWords.map(w => `
+          <div style="display:inline-flex;flex-direction:column;align-items:center;margin:0 8px 6px 0;padding:4px 7px;border:1px solid #e2e8f0;border-radius:6px;background:#f8fafc;">
+            <span style="font-weight:700;color:#1d4ed8;font-size:11pt;">${escapeHtml(w.text.text)}</span>
+            <span style="font-style:italic;color:#64748b;font-size:9pt;margin-top:2px;">${escapeHtml(w.sub.text || "—")}</span>
+          </div>
+        `).join("");
+        const trSentence = trWords.map(w => escapeHtml(w.text.text)).join(" ");
+        return `
+          <div class="print-avoid-break" style="border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;margin-bottom:10px;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:8.5pt;color:#94a3b8;margin-bottom:6px;">${escapeHtml(s.id)}</div>
+            <div style="display:flex;flex-wrap:wrap;">${furiganaCells}</div>
+            <div style="margin-top:6px;padding-top:6px;border-top:1px dashed #cbd5e1;font-size:10.5pt;color:#1e293b;">
+              <strong>Türkçe:</strong> ${trSentence}
+            </div>
+          </div>
+        `;
+      }).join("") : `<p style="font-size:10pt;color:#64748b;">Bu gün için cümle eklenmemiş.</p>`;
+
+      // Bölüm 4: Test Soruları ve Cevap Anahtarı
+      const answerKeyItems = [];
+      const quizHTML = d.quiz.map((slot, sIdx) => `
+        <div class="print-avoid-break" style="border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;margin-bottom:12px;">
+          <div style="font-weight:800;font-size:10.5pt;color:#be123c;margin-bottom:8px;border-bottom:1px solid #f1f5f9;padding-bottom:4px;">
+            Soru Slotu ${sIdx + 1} (${escapeHtml(slot.id)})
+          </div>
+          ${slot.versions.map((ver, vIdx) => {
+            const vLabel = vIdx === 0 ? "Orijinal" : `Alternatif ${vIdx}`;
+            const correctIdx = ver.options.findIndex(o => o.text && o.text === ver.question.correct);
+            const correctLetter = correctIdx >= 0 ? ["A", "B", "C"][correctIdx] : "-";
+            answerKeyItems.push(`<strong>S${sIdx + 1}-V${vIdx + 1}:</strong> ${correctLetter} (${escapeHtml(ver.question.correct || "Boş")})`);
+            return `
+              <div style="margin-bottom:${vIdx < slot.versions.length - 1 ? "8px" : "0"};padding-left:6px;border-left:2px solid #e2e8f0;">
+                <div style="font-size:10pt;font-weight:700;margin-bottom:3px;">
+                  <span style="font-size:8.5pt;color:#64748b;font-weight:600;">[V${vIdx + 1} - ${vLabel}]</span> ${escapeHtmlWithBreaks(ver.question.text || "(Soru metni girilmedi)")}
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:9.5pt;color:#334155;">
+                  ${ver.options.map((o, oIdx) => `<span><strong>${["A", "B", "C"][oIdx]})</strong> ${escapeHtml(o.text || "—")}</span>`).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+
+      return `
+        <div style="border-bottom:2px solid #1e293b;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;">
+          <div>
+            <div style="font-size:9pt;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#4f46e5;">3 Ayda Rumence Öğren • Ders Dokümanı</div>
+            <h1 style="font-size:20pt;font-weight:800;margin:2px 0 0 0;color:#0f172a;">Gün ${day} — Ders İçeriği ve Alıştırmalar</h1>
+          </div>
+          <div style="text-align:right;font-size:9pt;color:#64748b;">
+            <div>Türkçe → Rumence</div>
+            <div>${d.vocabulary.length} Kelime • ${d.sentences.length} Cümle • ${totalQ} Soru</div>
+          </div>
+        </div>
+
+        <h2 class="print-section-title" style="font-size:13pt;font-weight:800;color:#1e293b;border-left:4px solid #4f46e5;padding-left:8px;margin:14px 0 8px 0;">
+          1. Bölüm: Konu Anlatımı
+        </h2>
+        ${paragraphsHTML || `<p style="font-size:10pt;color:#64748b;">Konu metni girilmemiş.</p>`}
+        ${tablesHTML}
+        ${imagesHTML}
+
+        <h2 class="print-section-title" style="font-size:13pt;font-weight:800;color:#1e293b;border-left:4px solid #059669;padding-left:8px;margin:18px 0 8px 0;">
+          2. Bölüm: Kelime Hazinesi
+        </h2>
+        ${vocabTableHTML}
+
+        <h2 class="print-section-title" style="font-size:13pt;font-weight:800;color:#1e293b;border-left:4px solid #d97706;padding-left:8px;margin:18px 0 8px 0;">
+          3. Bölüm: Cümleler ve Telaffuz Hizalaması
+        </h2>
+        ${sentencesHTML}
+
+        <h2 class="print-section-title" style="font-size:13pt;font-weight:800;color:#1e293b;border-left:4px solid #e11d48;padding-left:8px;margin:18px 0 8px 0;">
+          4. Bölüm: Test / Alıştırmalar (${d.quiz.length} Slot × 3 Versiyon = ${totalQ} Soru)
+        </h2>
+        ${quizHTML}
+
+        <div class="print-avoid-break" style="margin-top:16px;padding:10px 12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;">
+          <div style="font-size:10pt;font-weight:800;color:#0f172a;margin-bottom:6px;">Cevap Anahtarı (Gün ${day})</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px 18px;font-size:9pt;color:#334155;">
+            ${answerKeyItems.join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function exportAsPDF() {
+      const printArea = document.getElementById("printDocumentArea");
+      if (!printArea) return;
+
+      printArea.innerHTML = buildPrintDocumentHTML();
+      closeExportModal();
+
+      const originalTitle = document.title;
+      document.title = `3_Ayda_Rumence_Ogren_Gun_${state.currentDay}`;
+      showToast("PDF yazdırma penceresi açılıyor (Hedef olarak 'PDF olarak kaydet' seçin)...", "info");
+
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          document.title = originalTitle;
+        }, 500);
+      }, 200);
+    }
+
+    /*************************************************************************
+     * 17. JSON İÇE AKTARMA (GERİYE DÖNÜK UYUMLU) VE BAŞLANGIÇ YÜKLEMESİ
+     *************************************************************************/
     function handleFileImport(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -2010,24 +2143,40 @@
         try {
           const parsed = JSON.parse(e.target.result);
           // types.json dosyası mı kontrol et
-          if (parsed["normal-metin"] && !parsed.topic && !parsed.vocabulary) {
-            state.types = parsed;
+          if (parsed["normal-metin"] && !parsed.topic && !parsed.vocabulary && !parsed.sentences && !parsed.quiz) {
+            state.types = { ...DEFAULT_TYPES, ...parsed };
             saveToStorage();
             renderEditor();
             showToast("types.json başarıyla yüklendi!", "success");
           } else if (parsed.topic || parsed.vocabulary || parsed.sentences || parsed.quiz) {
-            const targetDay = parsed.day || state.currentDay;
+            const targetDay = parseInt(parsed.day, 10) || state.currentDay;
             state.currentDay = targetDay;
             document.getElementById("dayInput").value = targetDay;
-            const current = getDayData();
-            if (parsed.topic) current.topic = parsed.topic;
-            if (parsed.vocabulary) current.vocabulary = parsed.vocabulary;
-            if (parsed.sentences) current.sentences = parsed.sentences;
-            if (parsed.quiz) current.quiz = parsed.quiz;
+
+            // Mevcut gün verisiyle birleştirip geriye dönük uyumlu normalize et
+            const existing = getDayData();
+            const mergedRaw = {
+              day: targetDay,
+              topic: parsed.topic || existing.topic,
+              vocabulary: parsed.vocabulary || existing.vocabulary,
+              sentences: parsed.sentences || existing.sentences,
+              quiz: parsed.quiz || existing.quiz
+            };
+
+            const normalizedDay = normalizeDaySchema(mergedRaw, targetDay);
+            state.daysData[targetDay] = normalizedDay;
+            state.activeQuizSlot = 0;
+
             reindexAllIds();
             saveToStorage();
             renderEditor();
-            showToast(`Gün ${targetDay} içeriği başarıyla yüklendi!`, "success");
+
+            const importedSlotCount = normalizedDay.quiz.length;
+            if (importedSlotCount > TARGET_SLOTS) {
+              showToast(`Gün ${targetDay} yüklendi (Eski ${importedSlotCount} slotlu format korundu).`, "info");
+            } else {
+              showToast(`Gün ${targetDay} içeriği başarıyla yüklendi!`, "success");
+            }
           } else {
             showToast("Tanınmayan JSON şeması.", "error");
           }
@@ -2039,16 +2188,15 @@
       reader.readAsText(file);
     }
 
-    /*************************************************************************
-     * 17. UYGULAMAYI BAŞLAT
-     *************************************************************************/
-    window.onload = function() {
-      initTheme();
+    window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("rumence_theme") === "dark" ||
+         (!localStorage.getItem("rumence_theme") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
       loadFromStorage();
       document.getElementById("dayInput").value = state.currentDay;
-      updateBadges();
       switchTab("topic");
-    };
+    });
   </script>
 </body>
 </html>
