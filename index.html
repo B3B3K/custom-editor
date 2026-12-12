@@ -852,10 +852,17 @@
                 <tr>
                   ${tbl.headers.map((h, cIdx) => `
                     <th class="p-1.5 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-                      <input type="text" value="${escapeHtml(h.text)}" oninput="updateTableHeader(${tIdx}, ${cIdx}, this.value)"
-                        placeholder="Sütun ${cIdx + 1}" class="w-full bg-transparent font-bold focus:outline-none" />
+                      <div class="flex items-center gap-1">
+                        <input type="text" value="${escapeHtml(h.text)}" oninput="updateTableHeader(${tIdx}, ${cIdx}, this.value)"
+                          placeholder="Sütun ${cIdx + 1}" class="w-full bg-transparent font-bold focus:outline-none" />
+                        ${tbl.headers.length > 1 ? `
+                          <button onclick="removeTableColumn(${tIdx}, ${cIdx})" title="Bu Sütunu Sil"
+                            class="p-0.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 shrink-0 transition">✕</button>
+                        ` : ''}
+                      </div>
                     </th>
                   `).join("")}
+                  <th class="w-8 p-1 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center text-[10px] text-slate-400">Sil</th>
                 </tr>
               </thead>
               <tbody>
@@ -867,6 +874,10 @@
                           placeholder="Hücre..." class="auto-grow w-full bg-transparent focus:outline-none resize-none overflow-hidden leading-snug">${escapeHtml(cell.text)}</textarea>
                       </td>
                     `).join("")}
+                    <td class="p-1 border border-slate-200 dark:border-slate-700 text-center align-middle">
+                      <button onclick="removeTableRow(${tIdx}, ${rIdx})" ${tbl.rows.length <= 1 ? 'disabled' : ''} title="Bu Satırı Sil"
+                        class="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 disabled:opacity-30 disabled:pointer-events-none transition">✕</button>
+                    </td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -1001,6 +1012,25 @@
     function addTableRow(tIdx) {
       const tbl = getDayData().topic.tables[tIdx];
       tbl.rows.push(tbl.headers.map(() => ({ type: "normal-metin", text: "" })));
+      saveToStorage(); renderEditor(); renderPhonePreview();
+    }
+    function removeTableColumn(tIdx, cIdx) {
+      const tbl = getDayData().topic.tables[tIdx];
+      if (tbl.headers.length <= 1) {
+        showToast("Tabloda en az 1 sütun kalmalıdır.", "error");
+        return;
+      }
+      tbl.headers.splice(cIdx, 1);
+      tbl.rows.forEach(r => r.splice(cIdx, 1));
+      saveToStorage(); renderEditor(); renderPhonePreview();
+    }
+    function removeTableRow(tIdx, rIdx) {
+      const tbl = getDayData().topic.tables[tIdx];
+      if (tbl.rows.length <= 1) {
+        showToast("Tabloda en az 1 satır kalmalıdır.", "error");
+        return;
+      }
+      tbl.rows.splice(rIdx, 1);
       saveToStorage(); renderEditor(); renderPhonePreview();
     }
     function updateTableHeader(tIdx, cIdx, val) {
